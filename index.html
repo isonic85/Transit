@@ -1,4 +1,4 @@
-<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransitRadar 5.6.1</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransitRadar 5.6.0</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 * {
     box-sizing: border-box
 }
@@ -1360,7 +1360,7 @@ body.light #radarCounts span.active {
     }
 }
 
-/* 5.6.1 – vehicle card, scoped to avoid changing other panels */
+/* 5.6.0 – vehicle card, scoped to avoid changing other panels */
 aside[data-mode="detail"] #info {
     border: 0;
     padding: 0;
@@ -1517,7 +1517,7 @@ body.light .journeyRow.current {
 html {
     background: #10171e
 }
-/* 5.6.1 – demotips */
+/* 5.6.0 – demotips */
 #demoHint{position:absolute;left:12px;right:12px;bottom:40px;z-index:520;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#15232cf2;border:1px solid #62f5b0;border-radius:12px;font-size:13px;box-shadow:0 4px 16px #0005}
 #demoHint[hidden]{display:none}
 #demoHint span{flex:1}
@@ -1527,7 +1527,7 @@ body.light #demoHint{background:#f8fafc;color:#17232c}
 @media(min-width:651px){#demoHint{right:auto;max-width:520px}}
 body:has(#demoHint:not([hidden])) #mapTools{bottom:120px}
 
-</style></head><body><header><strong>◉ TransitRadar</strong><span id="status">DEMO</span><span style="flex:1"></span><button id="home" aria-label="Zooma till valt område">Sverige</button><button id="diagOpen" hidden aria-label="Diagnostik">▥ <span>Diagnostik</span></button><button id="settings" hidden>⚙</button></header><main><aside hidden><div id="panelHead"><b id="panelTitle">Fordon</b><button id="expandPanel" aria-label="Ändra panelhöjd">↕</button><button id="closePanel" aria-label="Stäng panel">✕</button></div><small>SVERIGES KOLLEKTIVTRAFIK · 5.6.1</small><div id="filters"></div><label style="display:block;margin:8px 0"><input type="checkbox" id="hideStationary"> Dölj stillastående fordon utan matchad linje</label><div id="info">Välj ett fordon på kartan.</div><button id="favToggle" hidden>☆ Spara favorit</button><label><input id="follow" type="checkbox"> Följ valt fordon</label><h2 id="count"></h2><small id="quota"></small><small id="updated"></small><button id="diagSide" style="width:100%;margin:8px 0">▥ Fordonsdiagnostik</button><details><summary>Regionstatus (21 län + Flixbus)</summary><div id="regionStatus"></div></details><button id="now">Uppdatera nu</button> <button id="pause">Pausa live</button><div id="list"></div></aside><div id="map"><p id="boot" style="padding:20px">Laddar kartbibliotek… Om inget händer, öppna filen i en riktig webbläsare med internet.</p></div><div id="searchbar"><input id="search" type="search" placeholder="Sök tåg, buss eller linje" aria-label="Sök fordon"><button id="areaOpen" aria-label="Välj trafikområde">Område</button><button id="filterOpen">Filter</button></div><div id="radarCounts" aria-label="Visade fordon"><span class="rcTrain" role="button" tabindex="0" data-count="train">Tåg <b id="rcTrain">0</b></span><span class="rcBus" role="button" tabindex="0" data-count="bus">Buss <b id="rcBus">0</b></span><span role="button" tabindex="0" data-count="all">Totalt <b id="rcTotal">0</b></span><span role="button" tabindex="0" data-count="late" style="color:#ff9e48" title="Känd försening minst 3 min">Försenade <b id="rcLate">0</b></span></div><div id="liveAge" role="status">Väntar på trafik</div><div id="notice" role="status"></div><div id="mapTools"><button id="locate" aria-label="Min position">◎</button><button id="rail" aria-label="Järnvägslager">⇄</button></div></main><nav id="nav"><button data-tab="map" class="active"><span>⌖</span>Karta</button><button data-tab="area"><span>◫</span>Område</button><button data-tab="list"><span>☷</span>Fordon</button><button data-tab="favorites"><span>☆</span>Favoriter</button><button data-tab="settings"><span>⚙</span>Inställningar</button></nav><dialog id="diagDlg"><div class="diagHead"><h2>Fordonsdiagnostik</h2><button id="diagClose" aria-label="Stäng">✕</button></div><p class="diagNote">Mottagna GPS-positioner, oberoende av kartans filter.</p><div id="diagnostics"></div><button id="copyDiag">Kopiera diagnostik</button></dialog><dialog id="areaDlg"><div class="areaHead"><h2>Trafikområde</h2><button id="areaClose" aria-label="Stäng">✕</button></div><p>Välj ett eller flera tillgängliga GPS-områden.</p><input id="areaSearch" type="search" placeholder="Sök län eller operatör" aria-label="Sök län"><div class="areaActions"><button id="allRegions">Hela Sverige</button><button id="onlyXt">Gävleborg</button><button id="areaClear">Rensa</button></div><div id="regions"></div><small id="countyStatus">Laddar geografiska länsgränser…</small><p id="areaCount" role="status"></p><button id="areaApply">Visa trafik</button></dialog><dialog id="dlg"><h2>Inställningar · 5.6.1</h2><p><label><input id="lightTheme" type="checkbox"> Ljust tema</label></p><p><button id="areaFromSettings">Ändra trafikområde</button></p><details class="settingsGroup"><summary>API-anslutningar</summary><p>Nycklar kan sparas lokalt i denna webbläsare (inte krypterat). <a href="https://data.trafikverket.se/" target="_blank" rel="noopener">Trafikverket</a> · <a href="https://www.trafiklab.se/" target="_blank" rel="noopener">Trafiklab</a></p><label>Trafikverket – tåg i hela Sverige (TrainPosition)<input id="trainKey" type="password"></label><label>GTFS Regional Realtime – Trafiklab<input id="busKey" type="password"></label><label>GTFS Regional Static – separat nyckel (för linjer och fordonstyper)<input id="staticKey" type="password"></label></details><details class="settingsGroup"><summary>Liveuppdateringar</summary><label><input id="smart" type="checkbox"> Hämta endast valda regionala flöden nära kartområdet</label><p><label>Uppdatering <select id="interval"><option value="900">15 minuter</option><option value="300" selected>5 minuter</option><option value="60">60 sekunder</option><option value="15">15 sekunder (test)</option></select></label></p><small>Tåg uppdateras separat var 15:e sekund när möjligt. Fler regioner och kortare intervall kräver högre API-kvot. Statiska data cachas lokalt i upp till 7 dagar. Räknaren gäller denna webbläsare, inte hela kontot. Utan dem visas oklassificerade fordon separat.</small></details><details class="settingsGroup"><summary>Sparade nycklar</summary><label><input id="remember" type="checkbox"> Kom ihåg API-nycklar</label><label><input id="auto" type="checkbox"> Anslut automatiskt vid start</label><p><button id="forget">Radera sparade API-nycklar</button></p><small id="storageStatus" role="status"></small></details><details><summary>Regionstatus och API-budget</summary><button id="diagSettings">Fordonsdiagnostik</button><div id="settingsRegionStatus"></div><small id="settingsQuota"></small></details><p><button id="quickRefresh">Uppdatera nu</button> <button id="quickPause">Pausa / återuppta</button></p><p><button id="connect">Spara och anslut live</button> <button id="demo">Demoläge</button> <button id="close">Stäng</button></p></dialog><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>window.L||document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>')</script><script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js"></script><script>window.fflate||document.write('<script src="https://unpkg.com/fflate@0.8.2/umd/index.js"><\/script>')</script><script>
+</style></head><body><header><strong>◉ TransitRadar</strong><span id="status">DEMO</span><span style="flex:1"></span><button id="home" aria-label="Zooma till valt område">Sverige</button><button id="diagOpen" hidden aria-label="Diagnostik">▥ <span>Diagnostik</span></button><button id="settings" hidden>⚙</button></header><main><aside hidden><div id="panelHead"><b id="panelTitle">Fordon</b><button id="expandPanel" aria-label="Ändra panelhöjd">↕</button><button id="closePanel" aria-label="Stäng panel">✕</button></div><small>SVERIGES KOLLEKTIVTRAFIK · 5.6.0</small><div id="filters"></div><div id="info">Välj ett fordon på kartan.</div><button id="favToggle" hidden>☆ Spara favorit</button><label><input id="follow" type="checkbox"> Följ valt fordon</label><h2 id="count"></h2><small id="quota"></small><small id="updated"></small><button id="diagSide" style="width:100%;margin:8px 0">▥ Fordonsdiagnostik</button><details><summary>Regionstatus (21 län + Flixbus)</summary><div id="regionStatus"></div></details><button id="now">Uppdatera nu</button> <button id="pause">Pausa live</button><div id="list"></div></aside><div id="map"><p id="boot" style="padding:20px">Laddar kartbibliotek… Om inget händer, öppna filen i en riktig webbläsare med internet.</p></div><div id="searchbar"><input id="search" type="search" placeholder="Sök tåg, buss eller linje" aria-label="Sök fordon"><button id="areaOpen" aria-label="Välj trafikområde">Område</button><button id="filterOpen">Filter</button></div><div id="radarCounts" aria-label="Visade fordon"><span class="rcTrain" role="button" tabindex="0" data-count="train">Tåg <b id="rcTrain">0</b></span><span class="rcBus" role="button" tabindex="0" data-count="bus">Buss <b id="rcBus">0</b></span><span role="button" tabindex="0" data-count="all">Totalt <b id="rcTotal">0</b></span><span role="button" tabindex="0" data-count="late" style="color:#ff9e48" title="Känd försening minst 3 min">Försenade <b id="rcLate">0</b></span></div><div id="liveAge" role="status">Väntar på trafik</div><div id="notice" role="status"></div><div id="mapTools"><button id="locate" aria-label="Min position">◎</button><button id="rail" aria-label="Järnvägslager">⇄</button></div></main><nav id="nav"><button data-tab="map" class="active"><span>⌖</span>Karta</button><button data-tab="area"><span>◫</span>Område</button><button data-tab="list"><span>☷</span>Fordon</button><button data-tab="favorites"><span>☆</span>Favoriter</button><button data-tab="settings"><span>⚙</span>Inställningar</button></nav><dialog id="diagDlg"><div class="diagHead"><h2>Fordonsdiagnostik</h2><button id="diagClose" aria-label="Stäng">✕</button></div><p class="diagNote">Mottagna GPS-positioner, oberoende av kartans filter.</p><div id="diagnostics"></div><button id="copyDiag">Kopiera diagnostik</button></dialog><dialog id="areaDlg"><div class="areaHead"><h2>Trafikområde</h2><button id="areaClose" aria-label="Stäng">✕</button></div><p>Välj ett eller flera tillgängliga GPS-områden.</p><input id="areaSearch" type="search" placeholder="Sök län eller operatör" aria-label="Sök län"><div class="areaActions"><button id="allRegions">Hela Sverige</button><button id="onlyXt">Gävleborg</button><button id="areaClear">Rensa</button></div><div id="regions"></div><small id="countyStatus">Laddar geografiska länsgränser…</small><p id="areaCount" role="status"></p><button id="areaApply">Visa trafik</button></dialog><dialog id="dlg"><h2>Inställningar · 5.6.0</h2><p><label><input id="lightTheme" type="checkbox"> Ljust tema</label></p><p><button id="areaFromSettings">Ändra trafikområde</button></p><details class="settingsGroup"><summary>API-anslutningar</summary><p>Nycklar kan sparas lokalt i denna webbläsare (inte krypterat). <a href="https://data.trafikverket.se/" target="_blank" rel="noopener">Trafikverket</a> · <a href="https://www.trafiklab.se/" target="_blank" rel="noopener">Trafiklab</a></p><label>Trafikverket – tåg i hela Sverige (TrainPosition)<input id="trainKey" type="password"></label><label>GTFS Regional Realtime – Trafiklab<input id="busKey" type="password"></label><label>GTFS Regional Static – separat nyckel (för linjer och fordonstyper)<input id="staticKey" type="password"></label></details><details class="settingsGroup"><summary>Liveuppdateringar</summary><label><input id="smart" type="checkbox"> Hämta endast valda regionala flöden nära kartområdet</label><p><label>Uppdatering <select id="interval"><option value="900">15 minuter</option><option value="300" selected>5 minuter</option><option value="60">60 sekunder</option><option value="15">15 sekunder (test)</option></select></label></p><small>Tåg uppdateras separat var 15:e sekund när möjligt. Fler regioner och kortare intervall kräver högre API-kvot. Statiska data cachas lokalt i upp till 7 dagar. Räknaren gäller denna webbläsare, inte hela kontot. Utan dem visas oklassificerade fordon separat.</small></details><details class="settingsGroup"><summary>Sparade nycklar</summary><label><input id="remember" type="checkbox"> Kom ihåg API-nycklar</label><label><input id="auto" type="checkbox"> Anslut automatiskt vid start</label><p><button id="forget">Radera sparade API-nycklar</button></p><small id="storageStatus" role="status"></small></details><details><summary>Regionstatus och API-budget</summary><button id="diagSettings">Fordonsdiagnostik</button><div id="settingsRegionStatus"></div><small id="settingsQuota"></small></details><p><button id="quickRefresh">Uppdatera nu</button> <button id="quickPause">Pausa / återuppta</button></p><p><button id="connect">Spara och anslut live</button> <button id="demo">Demoläge</button> <button id="close">Stäng</button></p></dialog><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>window.L||document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>')</script><script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js"></script><script>window.fflate||document.write('<script src="https://unpkg.com/fflate@0.8.2/umd/index.js"><\/script>')</script><script>
 const $ = id => document.getElementById(id),
     types = {
         train: ['Tåg', '#62f5b0', '🚆'],
@@ -1535,8 +1535,7 @@ const $ = id => document.getElementById(id),
         metro: ['Tunnelbana', '#ff667a', 'T'],
         tram: ['Spårvagn', '#c18cff', 'S'],
         boat: ['Båt', '#ffd15c', '≈'],
-        unknown: ['Okänd', '#aab5c0', '?'],
-        probableBus: ['Möjlig buss', '#e5a84b', 'B?']
+        unknown: ['Okänd', '#aab5c0', '?']
     },
     regions = {
         "xt": "Gävleborg – X-trafik",
@@ -1673,22 +1672,11 @@ function demoData() {
     }))
 }
 
-// ---- 5.6.1: stabilitet och precision ----
+// ---- 5.6.0: stabilitet och precision ----
 const coarsePointer = matchMedia('(pointer:coarse)').matches;
 const MAX_MARKERS = (iphone || coarsePointer) ? 700 : 2000;
 const STOP_TIMES_LIMIT = (iphone || coarsePointer) ? 15e6 : 40e6;
 const GHOST_AGE = 30 * 60000;
-function movement(v) {
-    const t = timeMs(v.time);
-    if (!Number.isFinite(t) || Date.now()-t > 600000 || t > Date.now()+60000) return 'GPS-tid osäker';
-    if (v.speed == null || !Number.isFinite(v.speed) || v.speed < 0) return 'Hastighet okänd';
-    return v.speed >= 3 ? 'I rörelse' : 'Stillastående';
-}
-function probableBus(op, meta, speed, time, trip, rawRoute) {
-    if (!meta || trip || rawRoute || speed == null || speed < 3 || speed > 120 || !Number.isFinite(time) || Date.now()-time > 600000 || time > Date.now()+60000) return false;
-    const routes = [...meta.routes.values()];
-    return (routes.length > 0 && routes.every(r => routeType(r.route_type)==='bus')) || (op === 'xt' && routes.some(r => routeType(r.route_type)==='bus'));
-}
 let badEntities = 0;
 
 function isGhost(v) {
@@ -1777,7 +1765,6 @@ function vehicleIcon(type) {
         boat: '<path d="M3 13l9-4 9 4-3 7H6zM8 11V5h8v6M2 22h20"/>',
         unknown: '<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3l-1 2m0 3h.01"/>'
     };
-    if (type === 'probableBus') type = 'bus';
     return paths[type] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${paths[type]}</svg>` : types[type][2]
 }
 const xmlSafe = x => String(x).replace(/[&<>"']/g, c => ({
@@ -2174,7 +2161,7 @@ function detail(v) {
     summary.textContent = 'Tekniska fordonsuppgifter';
     more.append(summary);
     $('info').append(more);
-    for (const s of [v.name, 'Fordon: ' + (v.label || v.id), ...(v.id.startsWith('tv:') ? [] : ['Destination: ' + (v.dest || 'Okänd')]), 'Hastighet: ' + (speedText(v)), 'Rörelsestatus: ' + movement(v), ...(v.type === 'probableBus' ? ['Möjlig buss – fordonstyp och passagerartur ej verifierade'] : []), 'Position: ' + v.lat.toFixed(5) + ', ' + v.lon.toFixed(5), 'Rapporterad: ' + (v.time ? new Date(v.time).toLocaleString('sv-SE') : 'Okänd'), mode === 'demo' ? 'SIMULERAD POSITION' : 'Datakälla: ' + (v.id.startsWith('tv:') ? 'Trafikverket TrainPosition' : 'Trafiklab GTFS Regional')]) {
+    for (const s of [v.name, 'Fordon: ' + (v.label || v.id), ...(v.id.startsWith('tv:') ? [] : ['Destination: ' + (v.dest || 'Okänd')]), 'Hastighet: ' + (speedText(v)), 'Position: ' + v.lat.toFixed(5) + ', ' + v.lon.toFixed(5), 'Rapporterad: ' + (v.time ? new Date(v.time).toLocaleString('sv-SE') : 'Okänd'), mode === 'demo' ? 'SIMULERAD POSITION' : 'Datakälla: ' + (v.id.startsWith('tv:') ? 'Trafikverket TrainPosition' : 'Trafiklab GTFS Regional')]) {
         let d = document.createElement('div');
         d.textContent = s;
         more.append(d)
@@ -2267,7 +2254,7 @@ function renderCore() {
     let scoped = vehicles.filter(v => inScope(v) && !isGhost(v)),
         q = $('search').value.trim().toLowerCase(),
         enabled = new Set([...$('filters').querySelectorAll('input:checked')].map(i => i.dataset.type)),
-        shown = scoped.filter(v => enabled.has(v.type) && (!$('hideStationary').checked || v.matched || v.id.startsWith('tv:') || mode === 'demo' || movement(v) !== 'Stillastående') && (!lateOnly || knownDelay(v) >= 3) && (!q || (v.line + ' ' + v.name + ' ' + v.id + ' ' + (v.dest || '') + ' ' + stationName(announcementCache.get(v.id)?.dest) + ' ' + regionalStop(v)).toLowerCase().includes(q))),
+        shown = scoped.filter(v => enabled.has(v.type) && (!lateOnly || knownDelay(v) >= 3) && (!q || (v.line + ' ' + v.name + ' ' + v.id + ' ' + (v.dest || '') + ' ' + stationName(announcementCache.get(v.id)?.dest) + ' ' + regionalStop(v)).toLowerCase().includes(q))),
         viewBounds = map.getBounds().pad(.25),
         visible = shown.filter(v => viewBounds.contains([v.lat, v.lon])),
         ids = new Set(visible.map(v => v.id));
@@ -2482,7 +2469,7 @@ function decode(bytes, op) {
             stopSequence: get(v, 3),
             stopId: str(v, 7),
             matched: !!r,
-            type: r ? routeType(r.route_type) : probableBus(op, meta, speed == null ? null : speed*3.6, get(v,5) ? get(v,5)*1000 : null, trip, rawRoute) ? 'probableBus' : 'unknown',
+            type: r ? routeType(r.route_type) : 'unknown',
             line: r?.route_short_name || r?.route_long_name || rid || id,
             name: regions[op] || op,
             dest: tr?.trip_headsign || '',
@@ -3292,10 +3279,6 @@ function diagnostics() {
         };
         for (const k of ['bus', 'train', 'unknown']) tile(types[k][0], a.filter(v => v.type === k).length, types[k][1]);
         tile('Totalt GPS', a.length, '#ffffff');
-        tile('GPS äldre än 30 min', a.filter(isGhost).length, '#aab5c0');
-        tile('I rörelse (färsk GPS)', a.filter(v => movement(v)==='I rörelse').length, '#62f5b0');
-        tile('Stillastående (färsk GPS)', a.filter(v => movement(v)==='Stillastående').length, '#aab5c0');
-        tile('GPS-tid osäker', a.filter(v => movement(v)==='GPS-tid osäker').length, '#e5a84b');
         for (const [k, t] of Object.entries(types))
             if (!['bus', 'train', 'unknown'].includes(k)) tile(t[0], a.filter(v => v.type === k).length, t[1]);
         add(card, 'diagMeta', 'Tidtabell: ' + (m ? 'Laddad (' + m.routes.size + ' linjer, ' + m.trips.size + ' turer; ' + [...m.routes.values()].filter(r => routeType(r.route_type) === 'train').length + ' tåglinjer)' : 'Ej laddad') + ' · Matchade GPS-fordon: ' + (demo ? '—' : a.filter(v => v.matched).length));
@@ -3330,12 +3313,12 @@ function diagnostics() {
                 else expandedDiag.delete(op)
             };
             let summary = document.createElement('summary');
-            summary.textContent = 'Tåglinjer och omatchade fordon (' + a.filter(v => !v.matched).length + ')';
+            summary.textContent = 'Tåglinjer och okända fordon (' + a.filter(v => v.type === 'unknown').length + ')';
             d.append(summary);
             if (m)
                 for (const r of m.routes.values())
                     if (routeType(r.route_type) === 'train') add(d, 'diagMeta', 'Tåglinje: ' + (r.route_short_name || r.route_long_name || r.route_id) + ' · ID: ' + r.route_id);
-            for (const v of a.filter(v => !v.matched)) add(d, 'diagMeta', 'Fordon: ' + v.label + ' · Etikett: ' + (v.vehicleLabel || '—') + ' · Tur-ID: ' + (v.trip || '—') + ' · Rått linje-ID: ' + (v.rawRoute || '—') + ' · Matchning: ' + v.method + ' · Start: ' + (v.startDate || '—') + ' ' + (v.startTime || '') + ' · GPS: ' + v.lat.toFixed(5) + ', ' + v.lon.toFixed(5) + ' · ' + ageText(v) + ' · ' + movement(v) + ' · Hastighet: ' + (v.speed == null ? '—' : Math.round(v.speed) + ' km/h'));
+            for (const v of a.filter(v => v.type === 'unknown')) add(d, 'diagMeta', 'Fordon: ' + v.label + ' · Etikett: ' + (v.vehicleLabel || '—') + ' · Tur-ID: ' + (v.trip || '—') + ' · Rått linje-ID: ' + (v.rawRoute || '—') + ' · Matchning: ' + v.method + ' · Start: ' + (v.startDate || '—') + ' ' + (v.startTime || '') + ' · GPS: ' + v.lat.toFixed(5) + ', ' + v.lon.toFixed(5) + ' · Hastighet: ' + (v.speed == null ? '—' : Math.round(v.speed) + ' km/h'));
             card.append(d);
         }
         if (a.length && m && !a.some(v => v.type === 'train')) add(card, 'diagWarning', a.some(v => v.type === 'unknown') ? 'Inga klassificerade tåg; okända fordon återstår.' : 'Inga tåg bland mottagna GPS-positioner.');
@@ -3439,7 +3422,6 @@ function savePrefs(credentials = false) {
         localStorage.setItem(PREF, JSON.stringify({
             ops: [...$('regions').querySelectorAll('input:checked')].map(x => x.value),
             filters: [...$('filters').querySelectorAll('input:checked')].map(x => x.dataset.type),
-            hideStationary: $('hideStationary').checked,
             smart: $('smart').checked,
             interval: $('interval').value,
             center: [c.lat, c.lng],
@@ -3463,8 +3445,7 @@ const prefs = readLocal(PREF) || {},
 if (Array.isArray(prefs.ops))
     for (const i of $('regions').querySelectorAll('input')) i.checked = !i.disabled && prefs.ops.includes(i.value);
 if (Array.isArray(prefs.filters))
-    for (const i of $('filters').querySelectorAll('input')) i.checked = prefs.filters.includes(i.dataset.type) || (i.dataset.type === 'probableBus' && prefs.filters.includes('bus'));
-$('hideStationary').checked = !!prefs.hideStationary;
+    for (const i of $('filters').querySelectorAll('input')) i.checked = prefs.filters.includes(i.dataset.type);
 $('smart').checked = !!prefs.smart;
 if (['900', '300', '60', '15'].includes(prefs.interval)) $('interval').value = prefs.interval;
 if (Array.isArray(prefs.center) && prefs.center.length === 2 && prefs.center.every(Number.isFinite) && Number.isFinite(prefs.zoom)) {
@@ -3774,7 +3755,7 @@ $('diagSettings').onclick = () => {
 
 function countFilter(k) {
     lateOnly = k === 'late';
-    for (const i of $('filters').querySelectorAll('input')) i.checked = k === 'all' || k === 'late' || i.dataset.type === k || (k === 'bus' && i.dataset.type === 'probableBus');
+    for (const i of $('filters').querySelectorAll('input')) i.checked = k === 'all' || k === 'late' || i.dataset.type === k;
     for (const el of document.querySelectorAll('[data-count]')) el.classList.toggle('active', el.dataset.count === k && k !== 'all');
     savePrefs();
     render()
@@ -3788,7 +3769,6 @@ for (const el of document.querySelectorAll('[data-count]')) {
         }
     }
 }
-$('hideStationary').onchange = () => { savePrefs(); render(); };
 $('filters').addEventListener('change', () => {
     lateOnly = false;
     savePrefs();
