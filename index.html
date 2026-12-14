@@ -1,4 +1,4 @@
-<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransitRadar 5.9.8</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransitRadar 5.9.9</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 * {
     box-sizing: border-box
 }
@@ -1621,7 +1621,7 @@ aside[data-mode=detail].minimized{padding:7px 10px;overflow:hidden}aside[data-mo
 #journeyResults[hidden]{display:none!important}#journeyResults .depCard{cursor:pointer}#journeyResults h3{margin:14px 0 3px;font-size:15px}#journeyResults .journeySwitch{display:flex;gap:6px;margin:8px 0}#journeyResults .journeySwitch button{flex:1;min-height:44px}#journeyResults .depCard:disabled{cursor:default} #journeyResults .journeySuggestion{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--ui);margin:7px 0;padding:12px;border-radius:12px}#journeyResults .journeySuggestion>span:first-child{color:var(--mint);font-size:23px}#journeyResults .journeySuggestion b,#journeyResults .journeySuggestion small{display:block}#journeyResults [aria-pressed=true]{border-color:var(--mint);color:var(--mint)}#journeyGo{width:100%;min-height:44px;margin:8px 0}#journeyResults .journeySwitch button{font-size:12px} 
 /* 5.9.3 – GPS freshness, independent of traffic delay */
 .marker.gps-aging{opacity:.85}.marker.gps-delayed{opacity:.7}.marker.gps-unknown{opacity:.5;outline:1px dotted #aabdc9}.marker.stale{opacity:.45}.vehicleFooter small[data-gps-age]{font-size:12px}
-</style></head><body><header><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 M12 7a5 5 0 1 0 5 5 M12 12l8-8 M18 3h3v3 M12 11v2"/></svg>TransitRadar</strong><span style="flex:1"></span><span id="status">DEMO</span><button id="home" hidden aria-label="Zooma till valt område">Sverige</button><button id="diagOpen" hidden aria-label="Diagnostik">▥ <span>Diagnostik</span></button><button id="settings" hidden>⚙</button></header><main><aside hidden><div id="panelHead"><b id="panelTitle">Fordon</b><button id="expandPanel" aria-label="Ändra panelhöjd">↕</button><button id="closePanel" aria-label="Tillbaka till kartan">✕</button></div><button id="miniVehicle" aria-label="Öppna fordonskort"><span id="miniIcon"></span><b id="miniName"></b><span id="miniSpeed"></span><span id="miniDelay"></span><span aria-hidden="true">⌃</span></button><small>SVERIGES KOLLEKTIVTRAFIK · 5.9.8</small><div id="filters"></div><div id="info">Välj ett fordon på kartan.</div><button id="favToggle" hidden>☆ Spara favorit</button><label><input id="follow" type="checkbox"> Följ valt fordon</label><h2 id="count"></h2><small id="quota"></small><small id="updated"></small><button id="diagSide" style="width:100%;margin:8px 0">▥ Fordonsdiagnostik</button><details><summary>Regionstatus (21 län + Flixbus)</summary><div id="regionStatus"></div></details><button id="now">Uppdatera nu</button> <button id="pause">Pausa live</button><div id="list"></div><div id="stopsPanel" style="display:none"></div></aside><div id="map"><p id="boot" style="padding:20px">Laddar kartbibliotek… Om inget händer, öppna filen i en riktig webbläsare med internet.</p></div><div id="searchbar"><div class="areaRow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z M12 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg><button id="areaOpen" aria-label="Välj trafikområde">Område</button><button id="filterOpen" aria-label="Välj vilka fordon som visas"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16 M4 12h16 M4 18h16 M8 3v6 M16 9v6 M10 15v6"/></svg></button></div><div class="searchRow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input id="search" type="search" placeholder="Sök linje, tåg eller destination" aria-label="Sök fordon"></div></div><div id="radarCounts" aria-label="Visa på kartan"><span role="button" tabindex="0" data-count="all" aria-label="Alla" class="rc-all"><span class="countTop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z M3 12l9 4 9-4 M3 17l9 4 9-4"/></svg><b id="rcTotal">0</b></span><span class="countLabel">Alla</span></span><span role="button" tabindex="0" data-count="train" aria-label="Tåg" class="rc-train"><span class="countTop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v15H6z M6 10h12 M8 18l-3 3 M16 18l3 3 M9 15h1 M14 15h1"/></svg><b id="rcTrain">0</b></span><span class="countLabel">Tåg</span></span><span role="button" tabindex="0" data-count="bus" aria-label="Buss" class="rc-bus"><span class="countTop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v13H4z M4 11h16 M7 18v3 M17 18v3 M7 15h1 M16 15h1"/></svg><b id="rcBus">0</b></span><span class="countLabel">Buss</span></span><span role="button" tabindex="0" data-count="late" aria-label="Försenade fordon" class="rc-late"><span class="countTop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l3 2"/></svg><b id="rcLate">0</b></span><span class="countLabel">Sena</span></span></div><div id="trackingBar" hidden><button id="trackingInfo"><span id="trackingIcon"></span><span><small id="trackingStatus"></small><b id="trackingName"></b><small id="trackingDest"></small></span></button><button id="trackingResume" aria-label="Återgå till fordon">◎</button><button id="trackingStop">Sluta följa</button></div><div id="liveAge" role="status">Väntar på trafik</div><div id="notice" role="status"></div><div id="mapTools"><button id="focusMap" aria-label="Renodlat kartläge" aria-pressed="false" title="Renodlat kartläge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6 M15 3h6v6 M3 15v6h6 M21 15v6h-6"/></svg></button><button id="locate" aria-label="Min position">◎</button><button id="layers" aria-label="Kartlager" aria-haspopup="true" aria-expanded="false">▤</button><button id="rail" aria-label="Järnvägslager">⇄</button></div><div id="layerMenu" hidden role="group" aria-label="Välj kartlager"></div></main><nav id="nav"><button data-tab="map" class="active"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16"/></svg></span>Karta</button><button data-tab="stops"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></span>Hållplatser</button><button data-tab="favorites"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg></span>Favoriter</button><button data-tab="settings"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1z"/></svg></span>Inställningar</button></nav><dialog id="diagDlg"><div class="diagHead"><h2>Fordonsdiagnostik</h2><button id="diagClose" aria-label="Stäng">✕</button></div><p class="diagNote">Mottagna GPS-positioner, oberoende av kartans filter.</p><div id="diagnostics"></div><button id="copyDiag">Kopiera diagnostik</button></dialog><dialog id="areaDlg"><div class="areaHead"><h2>Trafikområde</h2><button id="areaClose" aria-label="Stäng">✕</button></div><p>Välj ett eller flera tillgängliga GPS-områden.</p><input id="areaSearch" type="search" placeholder="Sök län eller operatör" aria-label="Sök län"><div class="areaActions"><button id="allRegions">Hela Sverige</button><button id="onlyXt">Gävleborg</button><button id="areaClear">Rensa</button></div><div id="regions"></div><small id="countyStatus">Laddar geografiska länsgränser…</small><p id="areaCount" role="status"></p><button id="areaApply">Visa trafik</button></dialog><dialog id="dlg"><div class="areaHead"><h2>Inställningar</h2><button id="close" aria-label="Stäng">✕</button></div>
+</style></head><body><header><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 M12 7a5 5 0 1 0 5 5 M12 12l8-8 M18 3h3v3 M12 11v2"/></svg>TransitRadar</strong><span style="flex:1"></span><span id="status">DEMO</span><button id="home" hidden aria-label="Zooma till valt område">Sverige</button><button id="diagOpen" hidden aria-label="Diagnostik">▥ <span>Diagnostik</span></button><button id="settings" hidden>⚙</button></header><main><aside hidden><div id="panelHead"><b id="panelTitle">Fordon</b><button id="expandPanel" aria-label="Ändra panelhöjd">↕</button><button id="closePanel" aria-label="Tillbaka till kartan">✕</button></div><button id="miniVehicle" aria-label="Öppna fordonskort"><span id="miniIcon"></span><b id="miniName"></b><span id="miniSpeed"></span><span id="miniDelay"></span><span aria-hidden="true">⌃</span></button><small>SVERIGES KOLLEKTIVTRAFIK · 5.9.9</small><div id="filters"></div><div id="info">Välj ett fordon på kartan.</div><button id="favToggle" hidden>☆ Spara favorit</button><label><input id="follow" type="checkbox"> Följ valt fordon</label><h2 id="count"></h2><small id="quota"></small><small id="updated"></small><button id="diagSide" style="width:100%;margin:8px 0">▥ Fordonsdiagnostik</button><details><summary>Regionstatus (21 län + Flixbus)</summary><div id="regionStatus"></div></details><button id="now">Uppdatera nu</button> <button id="pause">Pausa live</button><div id="list"></div><div id="stopsPanel" style="display:none"></div></aside><div id="map"><p id="boot" style="padding:20px">Laddar kartbibliotek… Om inget händer, öppna filen i en riktig webbläsare med internet.</p></div><div id="searchbar"><div class="areaRow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z M12 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg><button id="areaOpen" aria-label="Välj trafikområde">Område</button><button id="filterOpen" aria-label="Välj vilka fordon som visas"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16 M4 12h16 M4 18h16 M8 3v6 M16 9v6 M10 15v6"/></svg></button></div><div class="searchRow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg><input id="search" type="search" placeholder="Sök linje, tåg eller destination" aria-label="Sök fordon"></div></div><div id="radarCounts" aria-label="Visa på kartan"><span role="button" tabindex="0" data-count="all" aria-label="Alla" class="rc-all"><span class="countTop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z M3 12l9 4 9-4 M3 17l9 4 9-4"/></svg><b id="rcTotal">0</b></span><span class="countLabel">Alla</span></span><span role="button" tabindex="0" data-count="train" aria-label="Tåg" class="rc-train"><span class="countTop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v15H6z M6 10h12 M8 18l-3 3 M16 18l3 3 M9 15h1 M14 15h1"/></svg><b id="rcTrain">0</b></span><span class="countLabel">Tåg</span></span><span role="button" tabindex="0" data-count="bus" aria-label="Buss" class="rc-bus"><span class="countTop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v13H4z M4 11h16 M7 18v3 M17 18v3 M7 15h1 M16 15h1"/></svg><b id="rcBus">0</b></span><span class="countLabel">Buss</span></span><span role="button" tabindex="0" data-count="late" aria-label="Försenade fordon" class="rc-late"><span class="countTop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l3 2"/></svg><b id="rcLate">0</b></span><span class="countLabel">Sena</span></span></div><div id="trackingBar" hidden><button id="trackingInfo"><span id="trackingIcon"></span><span><small id="trackingStatus"></small><b id="trackingName"></b><small id="trackingDest"></small></span></button><button id="trackingResume" aria-label="Återgå till fordon">◎</button><button id="trackingStop">Sluta följa</button></div><div id="liveAge" role="status">Väntar på trafik</div><div id="notice" role="status"></div><div id="mapTools"><button id="focusMap" aria-label="Renodlat kartläge" aria-pressed="false" title="Renodlat kartläge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6 M15 3h6v6 M3 15v6h6 M21 15v6h-6"/></svg></button><button id="locate" aria-label="Min position">◎</button><button id="layers" aria-label="Kartlager" aria-haspopup="true" aria-expanded="false">▤</button><button id="rail" aria-label="Järnvägslager">⇄</button></div><div id="layerMenu" hidden role="group" aria-label="Välj kartlager"></div></main><nav id="nav"><button data-tab="map" class="active"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16"/></svg></span>Karta</button><button data-tab="stops"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></span>Hållplatser</button><button data-tab="favorites"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg></span>Favoriter</button><button data-tab="settings"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1z"/></svg></span>Inställningar</button></nav><dialog id="diagDlg"><div class="diagHead"><h2>Fordonsdiagnostik</h2><button id="diagClose" aria-label="Stäng">✕</button></div><p class="diagNote">Mottagna GPS-positioner, oberoende av kartans filter.</p><div id="diagnostics"></div><button id="copyDiag">Kopiera diagnostik</button></dialog><dialog id="areaDlg"><div class="areaHead"><h2>Trafikområde</h2><button id="areaClose" aria-label="Stäng">✕</button></div><p>Välj ett eller flera tillgängliga GPS-områden.</p><input id="areaSearch" type="search" placeholder="Sök län eller operatör" aria-label="Sök län"><div class="areaActions"><button id="allRegions">Hela Sverige</button><button id="onlyXt">Gävleborg</button><button id="areaClear">Rensa</button></div><div id="regions"></div><small id="countyStatus">Laddar geografiska länsgränser…</small><p id="areaCount" role="status"></p><button id="areaApply">Visa trafik</button></dialog><dialog id="dlg"><div class="areaHead"><h2>Inställningar</h2><button id="close" aria-label="Stäng">✕</button></div>
 
 <details class="settingsGroup" open><summary>Utseende och trafikområde</summary><p><label>Tema <select id="themeMode"><option value="auto">Följ telefonen</option><option value="dark">Mörkt</option><option value="light">Ljust</option></select></label></p><p><button id="areaFromSettings">Ändra trafikområde</button></p></details>
 <details class="settingsGroup"><summary>Uppdateringar</summary><p><label>Hämta hela kartan var <select id="interval"><option value="900">15 minuter</option><option value="300" selected>5 minuter</option><option value="60">60 sekunder</option><option value="15">15 sekunder (test)</option></select></label></p><small>Fordonet du har öppnat uppdateras live ändå: tåg var 3:e sekund, bussar var 5:e sekund (inom API-budget).</small><p><button id="quickRefresh">Uppdatera nu</button> <button id="quickPause">Pausa / återuppta</button></p></details>
@@ -1693,6 +1693,13 @@ if (!window.L) {
     throw Error('Leaflet saknas')
 }
 $('boot').remove();
+const glides = new Map();
+const motionSamples = new WeakMap();
+let cameraAt = 0;
+let cameraPan = false;
+let cameraGoal = null;
+let glideRaf = 0;
+let mapReady=false;
 const map = L.map('map', {
     preferCanvas: true,
     zoomControl: false,
@@ -1881,6 +1888,7 @@ function isGhost(v) {
 }
 
 function render() {
+    if(!mapReady)return;
     try {
         renderCore();
         if (panelMode === 'stops' && stopsState.view === 'stop') { refreshDepartureLinks(); syncStopFeed(); }
@@ -3623,7 +3631,8 @@ function diagnostics() {
     const demo = mode === 'demo';
     if (demo) add(root, 'diagWarning', 'DEMO – endast simulerade fordon, inga verkliga GPS-data.');
     const syncId=followedId||selected, sv=vehicles.find(v=>v.id===syncId), sm=markers.get(syncId);
-    if(sv){add(root,'diagMeta','GPS: '+ageText(sv));if(sm)add(root,'diagMeta','Avstånd markör till mottagen GPS: '+Math.round(sm.getLatLng().distanceTo(L.latLng(sv.lat,sv.lon)))+' m');}
+    if(sv){add(root,'diagMeta','GPS: '+ageText(sv));const a=samples.get(sv.id)||[],p=a.at(-2),q=a.at(-1);if(p&&q)add(root,'diagMeta','Senaste GPS-intervall för fordonet: '+((q.t-p.t)/1000).toFixed(1)+' sek');if(sm){add(root,'diagMeta','Avstånd markör till mottagen GPS: '+Math.round(sm.getLatLng().distanceTo(L.latLng(sv.lat,sv.lon)))+' m');const g=glides.get(sm);add(root,'diagMeta','Återstående animation: '+(g?Math.max(0,Math.ceil(g.t0+g.dur-performance.now())):0)+' ms');}}
+    add(root,'diagMeta','Kartinitialisering: '+(mapReady?'Klar':'Pågår'));
     add(root,'diagMeta','Lokalt API-skydd: '+quota('rt')+'/30000 realtidsanrop per 30 dagar.');
     {
         const ghosts = vehicles.filter(isGhost).length;
@@ -3898,7 +3907,7 @@ $('forget').onclick = () => {
     $('storageStatus').textContent = 'Sparade nycklar raderade. Pågående liveanslutning påverkas inte.'
 };
 for (const id of ['filters', 'smart', 'interval']) $(id).addEventListener('change', () => savePrefs());
-map.on('moveend', () => {if(!cameraPan)savePrefs()});
+map.on('moveend', () => {if(mapReady&&!cameraPan)savePrefs()});
 let panelMode = 'map';
 const panel = document.querySelector('aside');
 let favorites = new Set(readLocal('transitradar.favorites.v1') || []);
@@ -4045,7 +4054,7 @@ theme();
 openPanel('map');
 let viewportTimer;
 map.on('moveend', () => {
-    if(cameraPan)return;
+    if(!mapReady||cameraPan)return;
     clearTimeout(viewportTimer);
     viewportTimer = setTimeout(render, 100)
 });
@@ -4150,14 +4159,7 @@ $('areaApply').onclick = () => {
 };
 $('areaOpen').textContent = areaLabel()+' ▾';
 
-if ($('auto').checked && (saved.train || (saved.bus && $('regions').querySelector('input:checked')))) {
-    fillSaved();
-    $('connect').click()
-} else {
-    focusRegion();
-    refresh();
-    timer = setInterval(refresh, 2000)
-}
+// Initial connection deferred until all declarations and handlers are ready.
 
 
 $('diagSettings').onclick = () => {
@@ -4435,12 +4437,7 @@ demoHintUI();
 // =====================================================================
 
 // ---- Mjuka rörelser ----
-const glides = new Map();
-const motionSamples = new WeakMap();
-let cameraAt = 0;
-let cameraPan = false;
-let cameraGoal = null;
-let glideRaf = 0;
+// Animation state initialized before map creation.
 
 function glideTo(m, from, to, v) {
     const dist = from.distanceTo(to), now=performance.now(), stamp=timeMs(v.time);
@@ -4451,7 +4448,7 @@ function glideTo(m, from, to, v) {
     if (document.hidden || (!priority&&map.getZoom()<9) || matchMedia('(prefers-reduced-motion: reduce)').matches || dist>3000 || dist<2 || !Number.isFinite(gpsAge(v))&&mode!=='demo') {
         glides.delete(m); m.setLatLng(to); return;
     }
-    glides.set(m,{from,to,t0:now,dur:Math.max(120,Math.min(priority?650:900,cadence*.2)),priority});
+    glides.set(m,{from,to,t0:now,dur:Math.max(120,Math.min(priority?1000:1200,cadence*.45, 1000*35/Math.max(1,dist))),priority});
     if(!glideRaf)glideRaf=requestAnimationFrame(glideStep);
 }
 function glideStep(now){
@@ -5499,7 +5496,7 @@ function updateTracking(){
     syncCamera();
 }
 function syncCamera(){
-    if(!followedId||followPaused||!cameraGoal||document.hidden)return;
+    if(!mapReady||!followedId||followPaused||!cameraGoal||document.hidden)return;
     const m=markers.get(followedId);if(!m)return;
     const delta=map.latLngToContainerPoint(m.getLatLng()).subtract(cameraGoal);
     if(Math.abs(delta.x)>1||Math.abs(delta.y)>1){cameraPan=true;try{map.panBy(delta,{animate:false});}finally{cameraPan=false;}}
@@ -5553,4 +5550,14 @@ function renderJourneyOutput(){const {results,incomplete,choice,q}=journeyOutput
 if(groups.size>journeyShown||[...groups.values()].some(g=>g.length>journeyShown))journeyResults.append(journeyAction('Visa fler avgångar',()=>{journeyShown+=8;renderJourneyOutput()}));
 }
 setInterval(()=>{if(panelMode!=='journey'||!journeyOutput)return;for(const c of journeyResults.querySelectorAll('[data-journey-time]')){const time=+c.dataset.journeyTime;c.textContent=departureClock({time});if(time<=Date.now())c.closest('.depCard').hidden=true}},1000);
+// Start only after the entire script has initialized.
+mapReady=true;
+if ($('auto').checked && (saved.train || (saved.bus && $('regions').querySelector('input:checked')))) {
+    fillSaved();
+    $('connect').click()
+} else {
+    focusRegion();
+    refresh();
+    timer = setInterval(refresh, 2000)
+}
 </script></body></html>
