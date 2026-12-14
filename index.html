@@ -1,4 +1,4 @@
-<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransitRadar 5.7.2</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransitRadar 5.7.3</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 * {
     box-sizing: border-box
 }
@@ -1576,7 +1576,9 @@ body.light #layerMenu .lmOpt[aria-checked="true"]{border-color:#1e8a5c;backgroun
 body.light #layerMenu .lmOpt[aria-checked="true"] .lmDot{border-color:#1e8a5c;background:radial-gradient(#1e8a5c 45%,transparent 50%)}
 body:has(#demoHint:not([hidden])) #layerMenu{bottom:120px}
 @media(max-width:650px){#layerMenu{bottom:38px}}
-</style></head><body><header><strong>◉ TransitRadar</strong><span id="status">DEMO</span><span style="flex:1"></span><button id="home" hidden aria-label="Zooma till valt område">Sverige</button><button id="diagOpen" hidden aria-label="Diagnostik">▥ <span>Diagnostik</span></button><button id="settings" hidden>⚙</button></header><main><aside hidden><div id="panelHead"><b id="panelTitle">Fordon</b><button id="expandPanel" aria-label="Ändra panelhöjd">↕</button><button id="closePanel" aria-label="Stäng panel">✕</button></div><small>SVERIGES KOLLEKTIVTRAFIK · 5.7.2</small><div id="filters"></div><div id="info">Välj ett fordon på kartan.</div><button id="favToggle" hidden>☆ Spara favorit</button><label><input id="follow" type="checkbox"> Följ valt fordon</label><h2 id="count"></h2><small id="quota"></small><small id="updated"></small><button id="diagSide" style="width:100%;margin:8px 0">▥ Fordonsdiagnostik</button><details><summary>Regionstatus (21 län + Flixbus)</summary><div id="regionStatus"></div></details><button id="now">Uppdatera nu</button> <button id="pause">Pausa live</button><div id="list"></div><div id="stopsPanel" style="display:none"></div></aside><div id="map"><p id="boot" style="padding:20px">Laddar kartbibliotek… Om inget händer, öppna filen i en riktig webbläsare med internet.</p></div><div id="searchbar"><input id="search" type="search" placeholder="Sök linje eller tåg" aria-label="Sök fordon"><button id="areaOpen" aria-label="Välj trafikområde">Område</button><button id="filterOpen">Filter</button></div><div id="radarCounts" aria-label="Visade fordon"><span class="rcTrain" role="button" tabindex="0" data-count="train">Tåg <b id="rcTrain">0</b></span><span class="rcBus" role="button" tabindex="0" data-count="bus">Buss <b id="rcBus">0</b></span><span role="button" tabindex="0" data-count="all">Totalt <b id="rcTotal">0</b></span><span role="button" tabindex="0" data-count="late" style="color:#ff9e48" title="Känd försening minst 3 min">Försenade <b id="rcLate">0</b></span></div><div id="liveAge" role="status">Väntar på trafik</div><div id="notice" role="status"></div><div id="mapTools"><button id="locate" aria-label="Min position">◎</button><button id="layers" aria-label="Kartlager" aria-haspopup="true" aria-expanded="false">▤</button><button id="rail" aria-label="Järnvägslager">⇄</button></div><div id="layerMenu" hidden role="group" aria-label="Välj kartlager"></div></main><nav id="nav"><button data-tab="map" class="active"><span>⌖</span>Karta</button><button data-tab="stops"><span>⌕</span>Hållplatser</button><button data-tab="list"><span>☷</span>Fordon</button><button data-tab="favorites"><span>☆</span>Favoriter</button><button data-tab="settings"><span>⚙</span>Inställningar</button></nav><dialog id="diagDlg"><div class="diagHead"><h2>Fordonsdiagnostik</h2><button id="diagClose" aria-label="Stäng">✕</button></div><p class="diagNote">Mottagna GPS-positioner, oberoende av kartans filter.</p><div id="diagnostics"></div><button id="copyDiag">Kopiera diagnostik</button></dialog><dialog id="areaDlg"><div class="areaHead"><h2>Trafikområde</h2><button id="areaClose" aria-label="Stäng">✕</button></div><p>Välj ett eller flera tillgängliga GPS-områden.</p><input id="areaSearch" type="search" placeholder="Sök län eller operatör" aria-label="Sök län"><div class="areaActions"><button id="allRegions">Hela Sverige</button><button id="onlyXt">Gävleborg</button><button id="areaClear">Rensa</button></div><div id="regions"></div><small id="countyStatus">Laddar geografiska länsgränser…</small><p id="areaCount" role="status"></p><button id="areaApply">Visa trafik</button></dialog><dialog id="dlg"><div class="areaHead"><h2>Inställningar</h2><button id="close" aria-label="Stäng">✕</button></div>
+
+#trackingBar{position:absolute;top:108px;left:12px;right:12px;z-index:610;display:flex;align-items:center;gap:8px;padding:8px 10px;background:#15232c;color:#e5edf5;border:1px solid #62f5b0;border-radius:12px;box-shadow:0 3px 12px #0005}#trackingBar[hidden]{display:none}#trackingInfo{flex:1;min-width:0;text-align:left;background:transparent;border:0;padding:3px}#trackingInfo b,#trackingInfo small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#trackingBar button{min-height:44px}#trackingStop{color:#ff9999}.marker.followedVehicle{outline:3px solid #62f5b0;outline-offset:4px}body.light #trackingBar{background:#f8fafc;color:#17232c}body.light #trackingStop{color:#a32b2b}body:has(#trackingBar:not([hidden])) #notice{top:190px}@media(max-width:650px){#trackingBar{top:94px}aside[data-mode=detail].expanded{max-height:65%}aside[data-mode=detail]{max-height:48%}} 
+</style></head><body><header><strong>◉ TransitRadar</strong><span id="status">DEMO</span><span style="flex:1"></span><button id="home" hidden aria-label="Zooma till valt område">Sverige</button><button id="diagOpen" hidden aria-label="Diagnostik">▥ <span>Diagnostik</span></button><button id="settings" hidden>⚙</button></header><main><aside hidden><div id="panelHead"><b id="panelTitle">Fordon</b><button id="expandPanel" aria-label="Ändra panelhöjd">↕</button><button id="closePanel" aria-label="Stäng panel">✕</button></div><small>SVERIGES KOLLEKTIVTRAFIK · 5.7.3</small><div id="filters"></div><div id="info">Välj ett fordon på kartan.</div><button id="favToggle" hidden>☆ Spara favorit</button><label><input id="follow" type="checkbox"> Följ valt fordon</label><h2 id="count"></h2><small id="quota"></small><small id="updated"></small><button id="diagSide" style="width:100%;margin:8px 0">▥ Fordonsdiagnostik</button><details><summary>Regionstatus (21 län + Flixbus)</summary><div id="regionStatus"></div></details><button id="now">Uppdatera nu</button> <button id="pause">Pausa live</button><div id="list"></div><div id="stopsPanel" style="display:none"></div></aside><div id="map"><p id="boot" style="padding:20px">Laddar kartbibliotek… Om inget händer, öppna filen i en riktig webbläsare med internet.</p></div><div id="searchbar"><input id="search" type="search" placeholder="Sök linje eller tåg" aria-label="Sök fordon"><button id="areaOpen" aria-label="Välj trafikområde">Område</button><button id="filterOpen">Filter</button></div><div id="radarCounts" aria-label="Visade fordon"><span class="rcTrain" role="button" tabindex="0" data-count="train">Tåg <b id="rcTrain">0</b></span><span class="rcBus" role="button" tabindex="0" data-count="bus">Buss <b id="rcBus">0</b></span><span role="button" tabindex="0" data-count="all">Totalt <b id="rcTotal">0</b></span><span role="button" tabindex="0" data-count="late" style="color:#ff9e48" title="Känd försening minst 3 min">Försenade <b id="rcLate">0</b></span></div><div id="trackingBar" hidden><button id="trackingInfo"><small id="trackingStatus"></small><b id="trackingName"></b></button><button id="trackingResume" aria-label="Återgå till fordon">◎</button><button id="trackingStop">Sluta följa</button></div><div id="liveAge" role="status">Väntar på trafik</div><div id="notice" role="status"></div><div id="mapTools"><button id="locate" aria-label="Min position">◎</button><button id="layers" aria-label="Kartlager" aria-haspopup="true" aria-expanded="false">▤</button><button id="rail" aria-label="Järnvägslager">⇄</button></div><div id="layerMenu" hidden role="group" aria-label="Välj kartlager"></div></main><nav id="nav"><button data-tab="map" class="active"><span>⌖</span>Karta</button><button data-tab="stops"><span>⌕</span>Hållplatser</button><button data-tab="list"><span>☷</span>Fordon</button><button data-tab="favorites"><span>☆</span>Favoriter</button><button data-tab="settings"><span>⚙</span>Inställningar</button></nav><dialog id="diagDlg"><div class="diagHead"><h2>Fordonsdiagnostik</h2><button id="diagClose" aria-label="Stäng">✕</button></div><p class="diagNote">Mottagna GPS-positioner, oberoende av kartans filter.</p><div id="diagnostics"></div><button id="copyDiag">Kopiera diagnostik</button></dialog><dialog id="areaDlg"><div class="areaHead"><h2>Trafikområde</h2><button id="areaClose" aria-label="Stäng">✕</button></div><p>Välj ett eller flera tillgängliga GPS-områden.</p><input id="areaSearch" type="search" placeholder="Sök län eller operatör" aria-label="Sök län"><div class="areaActions"><button id="allRegions">Hela Sverige</button><button id="onlyXt">Gävleborg</button><button id="areaClear">Rensa</button></div><div id="regions"></div><small id="countyStatus">Laddar geografiska länsgränser…</small><p id="areaCount" role="status"></p><button id="areaApply">Visa trafik</button></dialog><dialog id="dlg"><div class="areaHead"><h2>Inställningar</h2><button id="close" aria-label="Stäng">✕</button></div>
 <details class="settingsGroup" id="setupGroup"><summary>Anslut riktig trafik</summary>
 <p class="setupIntro">Nycklarna är gratis. För tåg räcker steg 1. För bussar och lokaltrafik behövs steg 2.</p>
 <div class="setupStep"><b>1. Tåg i hela Sverige</b><small>Skapa ett gratis konto på <a href="https://data.trafikverket.se/" target="_blank" rel="noopener">Trafikverkets öppna data</a> och kopiera din API-nyckel hit.</small><input id="trainKey" type="password" autocomplete="off" placeholder="Trafikverket-nyckel" aria-label="Trafikverket-nyckel"><div class="keyRow"><button id="testTrain" type="button">Testa nyckel</button><span id="test_train" class="keyResult" role="status"></span></div></div>
@@ -1741,6 +1743,7 @@ const layer = L.layerGroup().addTo(map),
 let paused = false,
     vehicles = [],
     selected = null,
+    followedId = null, followPaused = false, followLast = null, followLocation = false,
     mode = 'demo',
     epoch = 0,
     timer, config = {},
@@ -2332,13 +2335,14 @@ function detail(v) {
     let age = document.createElement('small');
     age.textContent = (mode === 'demo' ? 'Demo · ' : '◉ ') + ageText(v);
     const followButton = document.createElement('button');
-    followButton.textContent = $('follow').checked ? 'Sluta följa ◎' : 'Följ fordon ◎';
-    followButton.setAttribute('aria-pressed', String($('follow').checked));
+    followButton.textContent = followedId === v.id ? 'Sluta följa ◎' : 'Följ fordon ◎';
+    followButton.setAttribute('aria-pressed', String(followedId === v.id));
     followButton.onclick = () => {
-        $('follow').checked = !$('follow').checked;
-        render()
+        toggleTracking(v)
     };
-    footer.append(age, followButton);
+    footer.append(age);
+    head.after(followButton);
+    followButton.style.cssText='width:100%;min-height:44px;margin-bottom:10px';
     $('info').append(footer);
     let more = document.createElement('details');
     more.className = 'extraDetails techOnly';
@@ -2443,9 +2447,12 @@ function renderCore() {
         viewBounds = map.getBounds().pad(.25),
         visible = shown.filter(v => viewBounds.contains([v.lat, v.lon])),
         ids = new Set(visible.map(v => v.id));
+    const tracked = vehicles.find(v => v.id === followedId && !isGhost(v));
+    if (tracked) followLast = tracked;
+    if (followedId && followLast && !ids.has(followedId)) {visible.push(followLast); ids.add(followedId)}
     if (visible.length > MAX_MARKERS) {
         const center = map.getCenter();
-        visible.sort((a, b) => (b.id === selected) - (a.id === selected) || ((a.lat - center.lat) ** 2 + (a.lon - center.lng) ** 2) - ((b.lat - center.lat) ** 2 + (b.lon - center.lng) ** 2));
+        visible.sort((a, b) => (b.id === followedId) - (a.id === followedId) || (b.id === selected) - (a.id === selected) || ((a.lat - center.lat) ** 2 + (a.lon - center.lng) ** 2) - ((b.lat - center.lat) ** 2 + (b.lon - center.lng) ** 2));
         visible.length = MAX_MARKERS;
         ids.clear();
         for (const v of visible) ids.add(v.id);
@@ -2519,6 +2526,8 @@ function renderCore() {
             const bearing = directionFor(v);
             el.style.setProperty('--bearing', bearing == null ? '0deg' : bearing + 'deg');
             el.classList.toggle('selectedVehicle', v.id === selected);
+            el.classList.toggle('followedVehicle', v.id === followedId);
+            markers.get(v.id).setZIndexOffset(v.id === followedId ? 1000 : 0);
             el.dataset.line = map.getZoom() >= 12 ? v.line : '';
             el.classList.toggle('hasBearing', bearing != null && map.getZoom() >= 11);
             el.classList.toggle('stale', Number.isFinite(timeMs(v.time)) && Date.now() - timeMs(v.time) > 300000);
@@ -2537,13 +2546,12 @@ function renderCore() {
     let v = vehicles.find(v => v.id === selected && inScope(v) && !isGhost(v));
     if (v) {
         if (panelMode === 'detail') detail(v);
-        if ($('follow').checked && !map.getCenter().equals([v.lat, v.lon], 0.0001)) map.panTo([v.lat, v.lon], {
-            animate: false
-        })
+
     } else if (selected) {
         selected = null;
         $('info').textContent = 'Fordonet är inte längre tillgängligt.'
     }
+    updateTracking();
 }
 // Minimal GTFS-RT protobuf reader: standard wire types and VehiclePosition fields.
 function fields(bytes) {
@@ -3003,7 +3011,7 @@ async function loadCountyBorders() {
 }
 
 function activeOps() {
-    return config.ops.filter(op => !noGPS.has(op) && (!config.smart || op === 'flixbus' || (countyBoxes[op] ? map.getBounds().pad(1).intersects(L.latLngBounds(countyBoxes[op])) : map.getBounds().pad(1).contains(centers[op])) || selected?.startsWith(op + ':') || config.ops.length === 1))
+    return config.ops.filter(op => !noGPS.has(op) && (!config.smart || op === 'flixbus' || (countyBoxes[op] ? map.getBounds().pad(1).intersects(L.latLngBounds(countyBoxes[op])) : map.getBounds().pad(1).contains(centers[op])) || followedId?.startsWith(op + ':') || selected?.startsWith(op + ':') || config.ops.length === 1))
 }
 let ledger = [];
 try {
@@ -3386,6 +3394,7 @@ function reset(m) {
     setRefreshButtons(false);
     vehicles = [];
     selected = null;
+    endTracking(false);
     metadata = new Map();
     $('info').textContent = 'Välj ett fordon på kartan.';
     render()
@@ -3701,10 +3710,7 @@ function openPanel(mode) {
     panelMode = mode;
     panel.dataset.mode = mode;
     if (mode === 'detail') panel.classList.remove('expanded');
-    if (mode !== 'detail') {
-        $('follow').checked = false;
-        selected = null
-    }
+    if (mode !== 'detail') selected = null;
     panel.hidden = mode === 'map';
     $('panelTitle').textContent = ({
         detail: 'Fordonsinformation',
@@ -3718,7 +3724,7 @@ function openPanel(mode) {
     $('follow').parentElement.style.display = mode === 'detail' ? '' : 'none';
     panel.querySelector(':scope > details').style.display = 'none';
     for (const b of document.querySelectorAll('#nav button')) b.classList.toggle('active', b.dataset.tab === (mode === 'detail' || mode === 'filter' ? 'map' : mode));
-    requestAnimationFrame(() => map.invalidateSize());
+    requestAnimationFrame(() => {map.invalidateSize(); updateTracking()});
 }
 
 function notify(t) {
@@ -3752,11 +3758,10 @@ $('filterOpen').onclick = () => {
 };
 $('closePanel').onclick = () => {
     selected = null;
-    $('follow').checked = false;
     openPanel('map');
     render()
 };
-$('expandPanel').onclick = () => panel.classList.toggle('expanded');
+$('expandPanel').onclick = () => {panel.classList.toggle('expanded'); requestAnimationFrame(updateTracking)};
 let touchY;
 $('panelHead').addEventListener('touchstart', e => touchY = e.touches[0].clientY, {
     passive: true
@@ -3899,7 +3904,7 @@ $('areaApply').onclick = () => {
         paused = false;
         $('pause').textContent = 'Pausa live';
         selected = null;
-        $('follow').checked = false;
+        endTracking(false);
         $('search').value = '';
         lastSuccess = 0;
         openPanel('map');
@@ -4366,7 +4371,8 @@ function liveState() {
 }
 
 function liveTick() {
-    if (mode !== 'live' || paused || document.hidden || panelMode !== 'detail' || !selected) {
+    const targetId = followedId || (panelMode === 'detail' ? selected : null);
+    if (mode !== 'live' || paused || document.hidden || !targetId) {
         liveSel.id = null;
         if (!$('follow').checked && watchId != null) stopWatch();
         if (stopMarker && !$('follow').checked) {
@@ -4375,8 +4381,8 @@ function liveTick() {
         }
         return
     }
-    if (liveSel.id !== selected) liveSel = {
-        id: selected,
+    if (liveSel.id !== targetId) liveSel = {
+        id: targetId,
         since: Date.now(),
         busy: false,
         lastTrain: 0,
@@ -4385,9 +4391,10 @@ function liveTick() {
         stopped: false,
         fails: 0
     };
-    const following = $('follow').checked;
-    if (following) ensureWatch();
-    else if (stopMarker) {
+    const following = !!followedId;
+    if (following && followLocation) ensureWatch();
+    else stopWatch();
+    if ((!following || !followLocation) && stopMarker) {
         stopMarker.remove();
         stopMarker = null
     }
@@ -4399,14 +4406,14 @@ function liveTick() {
         return
     }
     if (liveSel.stopped || liveSel.busy) return;
-    const id = selected,
+    const id = targetId,
         e = epoch,
         now = Date.now();
     if (id.startsWith('tv:')) {
-        if (!config.train || now - liveSel.lastTrain < LIVE.train || liveSel.fails > 5) return;
+        if (!config.train || now - liveSel.lastTrain < LIVE.train || (liveSel.fails > 5 && now - liveSel.lastTrain < 60000)) return;
         liveSel.lastTrain = now;
         liveSel.busy = true;
-        liveTrain(id, e).finally(() => liveSel.busy = false);
+        const session = liveSel; liveTrain(id, e, session).finally(() => session.busy = false);
         return
     }
     const op = id.split(':')[0];
@@ -4423,29 +4430,29 @@ function liveTick() {
     }
     liveSel.lastBus = now;
     liveSel.busy = true;
-    liveBus(op, e).finally(() => liveSel.busy = false)
+    const session = liveSel; liveBus(op, e, session).finally(() => session.busy = false)
 }
 setInterval(liveTick, 1000);
 
-async function liveTrain(id, e) {
-    const v = vehicles.find(x => x.id === id);
+async function liveTrain(id, e, session) {
+    const v = vehicles.find(x => x.id === id) || (followLast?.id === id ? followLast : null);
     if (!v) return;
     try {
         const rows = await extraQuery(config.train, 'TrainPosition', '1.1', `<FILTER><EQ name="Train.OperationalTrainNumber" value="${xmlSafe(v.label)}"/></FILTER>`, 'järnväg.trafikinfo');
         if (e !== epoch) return;
         const fresh = parseTrains(rows).data.find(x => x.id === id);
         if (fresh && (Date.parse(fresh.time) || 0) >= (Date.parse(v.time) || 0)) {
-            vehicles = vehicles.map(x => x.id === id ? fresh : x);
+            vehicles = vehicles.filter(x => x.id !== id).concat(fresh);
             lastSuccess = Date.now();
-            liveSel.fails = 0;
+            session.fails = 0;
             render()
         }
     } catch (err) {
-        liveSel.fails++
+        session.fails++
     }
 }
 
-async function liveBus(op, e) {
+async function liveBus(op, e, session) {
     try {
         charge('rt');
         const r = await request(`https://opendata.samtrafiken.se/gtfs-rt/${op}/VehiclePositions.pb?key=${encodeURIComponent(config.bus)}`);
@@ -4459,7 +4466,7 @@ async function liveBus(op, e) {
             render()
         }
     } catch (err) {
-        liveSel.fails++
+        session.fails++
     }
 }
 
@@ -4657,9 +4664,9 @@ function appendLiveInfo(v) {
         }
         $('info').append(row)
     }
-    if ($('follow').checked) {
-        ensureWatch();
-        $('info').append(followBox(v))
+    if (followedId === v.id) {
+        if (followLocation) $('info').append(followBox(v));
+        else {const b=document.createElement('button'); b.textContent='Visa hållplats nära mig'; b.onclick=()=>{followLocation=true; ensureWatch(); render()}; $('info').append(b)}
     }
 }
 
@@ -5099,4 +5106,42 @@ $('showTech').onchange = () => {
     };
     renderLayerMenu()
 })();
+
+function endTracking(redraw=true){
+    followedId=null; followLast=null; followPaused=false; followLocation=false;
+    $('follow').checked=false; $('trackingBar').hidden=true;
+    if(typeof watchId !== 'undefined') {stopWatch(); if(stopMarker){stopMarker.remove();stopMarker=null}}
+    if(redraw) render();
+}
+function toggleTracking(v){
+    if(followedId===v.id){endTracking();return}
+    endTracking(false); followedId=v.id; followLast=v; $('follow').checked=true;
+    liveSel.id=null; liveSel.stopped=false; render();
+}
+function updateTracking(){
+    const bar=$('trackingBar'); if(!followedId){bar.hidden=true;return}
+    bar.hidden=false;
+    const v=vehicles.find(x=>x.id===followedId&&!isGhost(x)); if(v) followLast=v;
+    const x=followLast; if(!x)return;
+    $('trackingName').textContent=types[x.type][0]+' '+x.line+' · '+x.name;
+    $('trackingStatus').textContent=!v?'Senaste kända position – väntar på GPS':paused?'Live pausad':typeof liveSel!=='undefined'&&liveSel.stopped?'Live pausad – API-gräns':typeof liveSel!=='undefined'&&liveSel.fails>0?'GPS/API – försöker igen':followPaused?'Kartföljning pausad':'● Följer fordon · '+ageText(x);
+    $('trackingResume').textContent=followPaused?'Återgå':'◎';
+    if(followPaused)return;
+    const mr=map.getContainer().getBoundingClientRect(), pr=panel.getBoundingClientRect(), br=bar.getBoundingClientRect();
+    let left=0,right=mr.width,top=Math.max(0,br.bottom-mr.top+12),bottom=mr.height;
+    if(!panel.hidden&&pr.left<mr.right&&pr.right>mr.left&&pr.top<mr.bottom&&pr.bottom>mr.top){
+        if(pr.width>mr.width*.65)bottom=Math.min(bottom,pr.top-mr.top-12);
+        else if(pr.left<mr.left+mr.width/2)left=Math.max(left,pr.right-mr.left+12);
+        else right=Math.min(right,pr.left-mr.left-12);
+    }
+    if(bottom-top<40)return;
+    const desired=L.point((left+right)/2,(top+bottom)/2), actual=map.latLngToContainerPoint([x.lat,x.lon]), delta=actual.subtract(desired);
+    if(Math.abs(delta.x)>3||Math.abs(delta.y)>3)map.panBy(delta,{animate:false});
+}
+$('trackingStop').onclick=()=>endTracking();
+$('trackingResume').onclick=()=>{followPaused=false;updateTracking()};
+$('trackingInfo').onclick=()=>{if(followLast){detail(followLast);openPanel('detail');render()}};
+map.on('dragstart',()=>{if(followedId){followPaused=true;updateTracking()}});
+$('locate').addEventListener('click',()=>{if(followedId){followPaused=true;updateTracking()}});
+if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(updateTracking)).observe(panel);
 </script></body></html>
