@@ -1,4 +1,4 @@
-<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransitRadar 5.7.0</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransitRadar 5.7.1</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 * {
     box-sizing: border-box
 }
@@ -1564,7 +1564,10 @@ aside[data-mode="stops"]>small{display:none}
 body.light #searchbar input,body.light #searchbar button,body.light #mapTools button{background:#f8fafcf2;color:#17232c;border-color:#c5d3dc}
 body.light #panelHead button,body.light .stopItem{background:#f8fafc;color:#17232c}
 body.light .depRow{border-color:#c5d3dc}body.light .setupStep{border-color:#c5d3dc}
-</style></head><body><header><strong>◉ TransitRadar</strong><span id="status">DEMO</span><span style="flex:1"></span><button id="home" hidden aria-label="Zooma till valt område">Sverige</button><button id="diagOpen" hidden aria-label="Diagnostik">▥ <span>Diagnostik</span></button><button id="settings" hidden>⚙</button></header><main><aside hidden><div id="panelHead"><b id="panelTitle">Fordon</b><button id="expandPanel" aria-label="Ändra panelhöjd">↕</button><button id="closePanel" aria-label="Stäng panel">✕</button></div><small>SVERIGES KOLLEKTIVTRAFIK · 5.7.0</small><div id="filters"></div><div id="info">Välj ett fordon på kartan.</div><button id="favToggle" hidden>☆ Spara favorit</button><label><input id="follow" type="checkbox"> Följ valt fordon</label><h2 id="count"></h2><small id="quota"></small><small id="updated"></small><button id="diagSide" style="width:100%;margin:8px 0">▥ Fordonsdiagnostik</button><details><summary>Regionstatus (21 län + Flixbus)</summary><div id="regionStatus"></div></details><button id="now">Uppdatera nu</button> <button id="pause">Pausa live</button><div id="list"></div><div id="stopsPanel" style="display:none"></div></aside><div id="map"><p id="boot" style="padding:20px">Laddar kartbibliotek… Om inget händer, öppna filen i en riktig webbläsare med internet.</p></div><div id="searchbar"><input id="search" type="search" placeholder="Sök linje eller tåg" aria-label="Sök fordon"><button id="areaOpen" aria-label="Välj trafikområde">Område</button><button id="filterOpen">Filter</button></div><div id="radarCounts" aria-label="Visade fordon"><span class="rcTrain" role="button" tabindex="0" data-count="train">Tåg <b id="rcTrain">0</b></span><span class="rcBus" role="button" tabindex="0" data-count="bus">Buss <b id="rcBus">0</b></span><span role="button" tabindex="0" data-count="all">Totalt <b id="rcTotal">0</b></span><span role="button" tabindex="0" data-count="late" style="color:#ff9e48" title="Känd försening minst 3 min">Försenade <b id="rcLate">0</b></span></div><div id="liveAge" role="status">Väntar på trafik</div><div id="notice" role="status"></div><div id="mapTools"><button id="locate" aria-label="Min position">◎</button><button id="rail" aria-label="Järnvägslager">⇄</button></div></main><nav id="nav"><button data-tab="map" class="active"><span>⌖</span>Karta</button><button data-tab="stops"><span>⌕</span>Hållplatser</button><button data-tab="list"><span>☷</span>Fordon</button><button data-tab="favorites"><span>☆</span>Favoriter</button><button data-tab="settings"><span>⚙</span>Inställningar</button></nav><dialog id="diagDlg"><div class="diagHead"><h2>Fordonsdiagnostik</h2><button id="diagClose" aria-label="Stäng">✕</button></div><p class="diagNote">Mottagna GPS-positioner, oberoende av kartans filter.</p><div id="diagnostics"></div><button id="copyDiag">Kopiera diagnostik</button></dialog><dialog id="areaDlg"><div class="areaHead"><h2>Trafikområde</h2><button id="areaClose" aria-label="Stäng">✕</button></div><p>Välj ett eller flera tillgängliga GPS-områden.</p><input id="areaSearch" type="search" placeholder="Sök län eller operatör" aria-label="Sök län"><div class="areaActions"><button id="allRegions">Hela Sverige</button><button id="onlyXt">Gävleborg</button><button id="areaClear">Rensa</button></div><div id="regions"></div><small id="countyStatus">Laddar geografiska länsgränser…</small><p id="areaCount" role="status"></p><button id="areaApply">Visa trafik</button></dialog><dialog id="dlg"><div class="areaHead"><h2>Inställningar</h2><button id="close" aria-label="Stäng">✕</button></div>
+
+.followAlt{margin-top:6px;font-size:13px;color:#62f5b0}
+body.light .followAlt{color:#0a7a4a}
+</style></head><body><header><strong>◉ TransitRadar</strong><span id="status">DEMO</span><span style="flex:1"></span><button id="home" hidden aria-label="Zooma till valt område">Sverige</button><button id="diagOpen" hidden aria-label="Diagnostik">▥ <span>Diagnostik</span></button><button id="settings" hidden>⚙</button></header><main><aside hidden><div id="panelHead"><b id="panelTitle">Fordon</b><button id="expandPanel" aria-label="Ändra panelhöjd">↕</button><button id="closePanel" aria-label="Stäng panel">✕</button></div><small>SVERIGES KOLLEKTIVTRAFIK · 5.7.1</small><div id="filters"></div><div id="info">Välj ett fordon på kartan.</div><button id="favToggle" hidden>☆ Spara favorit</button><label><input id="follow" type="checkbox"> Följ valt fordon</label><h2 id="count"></h2><small id="quota"></small><small id="updated"></small><button id="diagSide" style="width:100%;margin:8px 0">▥ Fordonsdiagnostik</button><details><summary>Regionstatus (21 län + Flixbus)</summary><div id="regionStatus"></div></details><button id="now">Uppdatera nu</button> <button id="pause">Pausa live</button><div id="list"></div><div id="stopsPanel" style="display:none"></div></aside><div id="map"><p id="boot" style="padding:20px">Laddar kartbibliotek… Om inget händer, öppna filen i en riktig webbläsare med internet.</p></div><div id="searchbar"><input id="search" type="search" placeholder="Sök linje eller tåg" aria-label="Sök fordon"><button id="areaOpen" aria-label="Välj trafikområde">Område</button><button id="filterOpen">Filter</button></div><div id="radarCounts" aria-label="Visade fordon"><span class="rcTrain" role="button" tabindex="0" data-count="train">Tåg <b id="rcTrain">0</b></span><span class="rcBus" role="button" tabindex="0" data-count="bus">Buss <b id="rcBus">0</b></span><span role="button" tabindex="0" data-count="all">Totalt <b id="rcTotal">0</b></span><span role="button" tabindex="0" data-count="late" style="color:#ff9e48" title="Känd försening minst 3 min">Försenade <b id="rcLate">0</b></span></div><div id="liveAge" role="status">Väntar på trafik</div><div id="notice" role="status"></div><div id="mapTools"><button id="locate" aria-label="Min position">◎</button><button id="rail" aria-label="Järnvägslager">⇄</button></div></main><nav id="nav"><button data-tab="map" class="active"><span>⌖</span>Karta</button><button data-tab="stops"><span>⌕</span>Hållplatser</button><button data-tab="list"><span>☷</span>Fordon</button><button data-tab="favorites"><span>☆</span>Favoriter</button><button data-tab="settings"><span>⚙</span>Inställningar</button></nav><dialog id="diagDlg"><div class="diagHead"><h2>Fordonsdiagnostik</h2><button id="diagClose" aria-label="Stäng">✕</button></div><p class="diagNote">Mottagna GPS-positioner, oberoende av kartans filter.</p><div id="diagnostics"></div><button id="copyDiag">Kopiera diagnostik</button></dialog><dialog id="areaDlg"><div class="areaHead"><h2>Trafikområde</h2><button id="areaClose" aria-label="Stäng">✕</button></div><p>Välj ett eller flera tillgängliga GPS-områden.</p><input id="areaSearch" type="search" placeholder="Sök län eller operatör" aria-label="Sök län"><div class="areaActions"><button id="allRegions">Hela Sverige</button><button id="onlyXt">Gävleborg</button><button id="areaClear">Rensa</button></div><div id="regions"></div><small id="countyStatus">Laddar geografiska länsgränser…</small><p id="areaCount" role="status"></p><button id="areaApply">Visa trafik</button></dialog><dialog id="dlg"><div class="areaHead"><h2>Inställningar</h2><button id="close" aria-label="Stäng">✕</button></div>
 <details class="settingsGroup" id="setupGroup"><summary>Anslut riktig trafik</summary>
 <p class="setupIntro">Nycklarna är gratis. För tåg räcker steg 1. För bussar och lokaltrafik behövs steg 2.</p>
 <div class="setupStep"><b>1. Tåg i hela Sverige</b><small>Skapa ett gratis konto på <a href="https://data.trafikverket.se/" target="_blank" rel="noopener">Trafikverkets öppna data</a> och kopiera din API-nyckel hit.</small><input id="trainKey" type="password" autocomplete="off" placeholder="Trafikverket-nyckel" aria-label="Trafikverket-nyckel"><div class="keyRow"><button id="testTrain" type="button">Testa nyckel</button><span id="test_train" class="keyResult" role="status"></span></div></div>
@@ -1873,11 +1876,33 @@ function summarizeAnnouncements(rows, now = Date.now()) {
         next: next?.LocationSignature,
         arrival: next?.EstimatedTimeAtLocation || next?.AdvertisedTimeAtLocation,
         stops: a.filter(x => x.ActivityType === 'Ankomst' && !x.TimeAtLocation && Date.parse(x.EstimatedTimeAtLocation || x.AdvertisedTimeAtLocation) >= now - 60000).slice(0, 12),
+        route: trainRoute(a, now),
         dest,
         delay: Number.isFinite(delay) ? Math.round(delay / 60000) : null,
         operator: ref?.Operator,
         product: (Array.isArray(ref?.ProductInformation) ? ref.ProductInformation : []).map(x => x.Description).filter(Boolean).join(' · ')
     }
+}
+// Alla återstående stationer för tåget. Avgångstiden används när den finns,
+// eftersom det är den som gäller när man ska kliva på.
+function trainRoute(a, now = Date.now()) {
+    const by = new Map();
+    for (const x of a) {
+        if (x.TimeAtLocation) {
+            by.set(x.LocationSignature, null);
+            continue
+        }
+        if (by.get(x.LocationSignature) === null) continue;
+        const t = Date.parse(x.EstimatedTimeAtLocation || x.AdvertisedTimeAtLocation);
+        if (!Number.isFinite(t) || t < now - 60000) continue;
+        const cur = by.get(x.LocationSignature);
+        if (!cur || x.ActivityType === 'Avgang') by.set(x.LocationSignature, {
+            sig: x.LocationSignature,
+            time: t,
+            real: !!x.EstimatedTimeAtLocation
+        })
+    }
+    return [...by.values()].filter(Boolean).sort((p, q) => p.time - q.time)
 }
 async function loadAnnouncement(v) {
     const e = epoch,
@@ -2032,6 +2057,14 @@ const trafficFeeds = new Map(),
     trafficAttempts = new Map(),
     trafficStatus = new Map();
 
+function regionalTrip(v) {
+    const op = v.id.split(':')[0],
+        f = trafficFeeds.get(op);
+    if (!f || Date.now() - f.at > 600000 || !v.trip) return null;
+    const m = (f.rows.get(v.trip) || []).filter(x => (!x.date || !v.startDate || x.date === v.startDate) && (!x.start || !v.startTime || x.start === v.startTime) && (!x.vehicle || x.vehicle === v.label || x.vehicle === v.vehicleLabel));
+    return m.length === 1 ? m[0] : null
+}
+
 function regionalTraffic(v) {
     const op = v.id.split(':')[0],
         f = trafficFeeds.get(op);
@@ -2085,11 +2118,16 @@ function parseTraffic(bytes) {
             const signed = n | 0;
             return Math.abs(signed) <= 86400 ? Math.round(signed / 60) : null
         };
-        const stops = [];
+        const stops = [],
+            skipped = [];
         for (const [key, val] of u) {
             if (key !== 2) continue;
             const z = fields(val);
-            if ([1, 2].includes(get(z, 5))) continue;
+            if (get(z, 5) === 1) {
+                skipped.push(str(z, 4));
+                continue
+            }
+            if (get(z, 5) === 2) continue;
             const a = sub(z, 2),
                 d = sub(z, 3);
             stops.push({
@@ -2105,7 +2143,8 @@ function parseTraffic(bytes) {
             start: str(t, 2),
             vehicle: str(sub(u, 3), 1),
             delay: delayOf(get(u, 5)),
-            stops
+            stops,
+            skipped
         };
         if (!rows.has(trip)) rows.set(trip, []);
         rows.get(trip).push(x);
@@ -4067,7 +4106,7 @@ demoHintUI();
 
 
 // =====================================================================
-// 5.7.0 – mjuka rörelser, live för valt fordon, följ + din hållplats,
+// 5.7.1 – mjuka rörelser, live för valt fordon, följ + din hållplats,
 //         hållplatsflik, enklare inställningar
 // =====================================================================
 
@@ -4270,6 +4309,10 @@ function liveTick() {
     };
     const following = $('follow').checked;
     if (following) ensureWatch();
+    else if (stopMarker) {
+        stopMarker.remove();
+        stopMarker = null
+    }
     if (!following && Date.now() - liveSel.since > LIVE.maxMs) {
         if (!liveSel.stopped) {
             liveSel.stopped = true;
@@ -4343,20 +4386,21 @@ async function liveBus(op, e) {
 }
 
 // ---- Kommande hållplatser för ett fordon ----
+// Hela den återstående sträckan: tidtabellen ger alla hållplatser, realtid
+// ger tider där den finns och förseningen förs vidare till resten.
 function upcomingStops(v) {
     const now = Date.now(),
         out = [];
     if (v.id.startsWith('tv:')) {
         const a = announcementCache.get(v.id);
-        for (const x of a?.stops || []) {
-            const c = stationCoords.get(x.LocationSignature);
-            if (!c) continue;
-            out.push({
-                name: stationName(x.LocationSignature),
+        for (const x of a?.route || []) {
+            const c = stationCoords.get(x.sig);
+            if (c) out.push({
+                name: stationName(x.sig),
                 lat: c[0],
                 lon: c[1],
-                time: Date.parse(x.EstimatedTimeAtLocation || x.AdvertisedTimeAtLocation),
-                real: true
+                time: x.time,
+                src: x.real ? 'live' : 'plan'
             })
         }
         return out
@@ -4364,64 +4408,108 @@ function upcomingStops(v) {
     const m = metadata.get(v.id.split(':')[0]);
     if (!m) return out;
     const coords = placeIndex(m),
-        rt = regionalTraffic(v);
-    if (rt?.stops?.length) {
-        for (const z of rt.stops) {
-            const p = coords.get(z.id);
+        rt = regionalTrip(v),
+        sched = m.times?.get(v.trip),
+        skip = new Set(rt?.skipped || []);
+    if (sched?.length) {
+        const base = serviceDayStart(v.startDate);
+        const rtBySeq = new Map(),
+            rtById = new Map();
+        for (const z of rt?.stops || []) {
+            if (z.seq != null) rtBySeq.set(z.seq, z);
+            if (z.id) rtById.set(z.id, z)
+        }
+        let delayMs = Number.isFinite(rt?.delay) ? rt.delay * 60000 : null;
+        for (const z of sched) {
+            const plan = base != null ? base + hms(z[3] || z[2]) : NaN;
+            const u = rtBySeq.get(z[1]) || (!rtBySeq.size ? rtById.get(z[0]) : null);
+            let time = plan,
+                src = 'plan';
+            if (u?.time) {
+                time = u.time;
+                src = 'live';
+                if (Number.isFinite(plan)) delayMs = u.time - plan
+            } else if (Number.isFinite(u?.delay) && Number.isFinite(plan)) {
+                delayMs = u.delay * 60000;
+                time = plan + delayMs;
+                src = 'live'
+            } else if (delayMs != null && Number.isFinite(plan)) {
+                time = plan + delayMs;
+                src = 'delay'
+            }
+            if (v.stopSequence != null && z[1] < v.stopSequence) continue;
+            if (Number.isFinite(time) && time < now - 60000) continue;
+            if (skip.has(z[0])) continue;
+            const p = coords.get(z[0]);
             if (p) out.push({
                 name: p.name,
                 lat: p.lat,
                 lon: p.lon,
-                time: z.time,
-                real: true
+                time,
+                src
             })
         }
         if (out.length) return out
     }
-    const a = m.times?.get(v.trip);
-    if (!a) return out;
-    const base = serviceDayStart(v.startDate);
-    for (const z of a) {
-        if (v.stopSequence != null && z[1] < v.stopSequence) continue;
-        const p = coords.get(z[0]);
-        if (!p) continue;
-        const t = base != null ? base + hms(z[2] || z[3]) : NaN;
-        if (Number.isFinite(t) && t < now - 60000) continue;
-        out.push({
+    for (const z of rt?.stops || []) {
+        if (!z.time || z.time < now - 60000 || (v.stopSequence != null && z.seq != null && z.seq < v.stopSequence)) continue;
+        const p = coords.get(z.id);
+        if (p) out.push({
             name: p.name,
             lat: p.lat,
             lon: p.lon,
-            time: t,
-            real: false
+            time: z.time,
+            src: 'live'
         })
     }
     return out
 }
 
+// Väljer hållplatsen närmast DIN position bland fordonets kommande hållplatser.
+// Om du inte hinner dit letar den även upp den närmaste du faktiskt hinner till.
 function followTarget(v) {
     if (!userPos) return null;
-    let best = null;
-    for (const s of upcomingStops(v)) {
-        const d = map.distance([userPos.lat, userPos.lon], [s.lat, s.lon]);
-        if (!best || d < best.d) best = {
-            ...s,
-            d
-        }
+    const now = Date.now(),
+        list = upcomingStops(v).map(s => {
+            const x = {
+                ...s,
+                d: map.distance([userPos.lat, userPos.lon], [s.lat, s.lon])
+            };
+            if (!Number.isFinite(x.time)) {
+                const km = map.distance([v.lat, v.lon], [x.lat, x.lon]) * 1.3 / 1000;
+                x.time = now + km / speedKmh(v) * 3600000;
+                x.src = 'est'
+            }
+            x.walk = walkMinutes(x.d);
+            x.eta = Math.round((x.time - now) / 60000);
+            x.slack = x.eta - x.walk;
+            return x
+        });
+    if (!list.length) return null;
+    const best = list.reduce((a, b) => b.d < a.d ? b : a);
+    let alt = null;
+    if (best.d >= 60 && best.slack < 0) {
+        const ok = list.filter(x => x.slack >= 1 && x.d < 3000);
+        if (ok.length) alt = ok.reduce((a, b) => b.d < a.d ? b : a)
     }
-    if (!best) return null;
-    if (!Number.isFinite(best.time)) {
-        const km = map.distance([v.lat, v.lon], [best.lat, best.lon]) * 1.3 / 1000;
-        best.time = Date.now() + km / speedKmh(v) * 3600000;
-        best.estimated = true
+    return {
+        best,
+        alt
     }
-    return best
 }
+
+const srcText = {
+    live: '',
+    delay: ' · tidtabell + aktuell försening',
+    plan: ' · enligt tidtabell',
+    est: ' · uppskattat'
+};
 
 function followBox(v) {
     const box = document.createElement('div');
     box.className = 'followBox';
     const h = document.createElement('small');
-    h.textContent = 'Din närmaste hållplats på linjen';
+    h.textContent = 'Närmast dig på linjen';
     box.append(h);
     const line = (cls, text) => {
         const el = document.createElement('div');
@@ -4430,40 +4518,44 @@ function followBox(v) {
         box.append(el);
         return el
     };
+    const clearMarker = () => {
+        if (stopMarker) {
+            stopMarker.remove();
+            stopMarker = null
+        }
+    };
     if (mode === 'demo') {
         line('followMuted', 'Fungerar med riktig trafik. Anslut i Inställningar.');
         return box
     }
     if (!userPos) {
         line('followMuted', userPosErr || 'Hämtar din position…');
+        clearMarker();
         return box
     }
-    const t = followTarget(v);
-    if (!t) {
-        line('followMuted', v.id.startsWith('tv:') ? 'Väntar på tågets tidtabell…' : metadata.has(v.id.split(':')[0]) ? 'Inga kommande hållplatser hittades för turen.' : 'Kräver Trafiklab Static-nyckeln (steg 3 i Inställningar).');
-        if (stopMarker) {
-            stopMarker.remove();
-            stopMarker = null
-        }
+    const r = followTarget(v);
+    if (!r) {
+        line('followMuted', v.id.startsWith('tv:') ? (announcementCache.get(v.id)?.pending || !stationCoords.size ? 'Hämtar tågets tidtabell…' : 'Inga kommande stationer hittades för tåget.') : metadata.has(v.id.split(':')[0]) ? 'Inga kommande hållplatser hittades för turen.' : 'Kräver Trafiklab Static-nyckeln (steg 3 i Inställningar).');
+        clearMarker();
         return box
     }
-    const walk = walkMinutes(t.d),
-        eta = Math.round((t.time - Date.now()) / 60000);
+    const t = r.best;
     line('followStop', t.name);
-    line('followMeta', fmtDist(t.d) + ' bort · ca ' + walk + ' min promenad');
-    line('followEta', (eta <= 0 ? 'Fordonet är där nu' : 'Fordonet är där om ' + eta + ' min') + ' (' + fmtTime(t.time) + ')' + (t.estimated ? ' · uppskattat' : t.real ? '' : ' · enligt tidtabell'));
-    const slack = eta - walk;
-    const verdict = t.d < 60 ? ['ok', 'Du är vid hållplatsen'] : slack >= 3 ? ['ok', 'Du hinner – gå senast om ' + slack + ' min'] : slack >= 0 ? ['warn', 'Bråttom – gå nu'] : ['bad', 'Du hinner troligen inte'];
+    line('followMeta', fmtDist(t.d) + ' från dig · ca ' + t.walk + ' min promenad' + (userPos.acc > 150 ? ' · osäker position' : ''));
+    line('followEta', (t.eta <= 0 ? 'Fordonet är där nu' : 'Fordonet är där om ' + t.eta + ' min') + ' (' + fmtTime(t.time) + ')' + srcText[t.src]);
+    const verdict = t.d < 60 ? ['ok', 'Du är vid hållplatsen'] : t.slack >= 3 ? ['ok', 'Du hinner – gå senast om ' + t.slack + ' min'] : t.slack >= 0 ? ['warn', 'Bråttom – gå nu'] : ['bad', 'Du hinner troligen inte hit'];
     line('followVerdict ' + verdict[0], verdict[1]);
-    if (!stopMarker) stopMarker = L.circleMarker([t.lat, t.lon], {
+    if (r.alt) line('followAlt', 'Hinner du: ' + r.alt.name + ' · ' + r.alt.walk + ' min promenad, fordonet där om ' + r.alt.eta + ' min');
+    const target = r.alt || t;
+    if (!stopMarker) stopMarker = L.circleMarker([target.lat, target.lon], {
         radius: 9,
         color: '#ffd15c',
         weight: 3,
         fillColor: '#10171e',
         fillOpacity: 1
     }).addTo(map).bindTooltip('Din hållplats');
-    stopMarker.setLatLng([t.lat, t.lon]);
-    stopMarker.setTooltipContent('Din hållplats: ' + t.name);
+    stopMarker.setLatLng([target.lat, target.lon]);
+    stopMarker.setTooltipContent('Din hållplats: ' + target.name);
     return box
 }
 
