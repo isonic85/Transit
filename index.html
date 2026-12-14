@@ -1,4 +1,4 @@
-<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransitRadar 5.7.1</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransitRadar 5.7.2</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 * {
     box-sizing: border-box
 }
@@ -182,9 +182,6 @@ a {
     }
 }
 
-.dark-map {
-    filter: invert(100%) hue-rotate(180deg) brightness(82%) contrast(88%) saturate(45%)
-}
 
 .map-notice {
     background: #15232c;
@@ -539,9 +536,6 @@ aside {
     display: none
 }
 
-body.light .dark-map {
-    filter: none
-}
 
 body.light {
     color: #17232c;
@@ -1501,9 +1495,6 @@ body.light .journeyRow.current {
     color: #176348
 }
 
-.iosSafe .dark-map {
-    filter: invert(100%) hue-rotate(180deg)
-}
 
 .iosSafe .marker.stale {
     filter: none;
@@ -1567,7 +1558,25 @@ body.light .depRow{border-color:#c5d3dc}body.light .setupStep{border-color:#c5d3
 
 .followAlt{margin-top:6px;font-size:13px;color:#62f5b0}
 body.light .followAlt{color:#0a7a4a}
-</style></head><body><header><strong>◉ TransitRadar</strong><span id="status">DEMO</span><span style="flex:1"></span><button id="home" hidden aria-label="Zooma till valt område">Sverige</button><button id="diagOpen" hidden aria-label="Diagnostik">▥ <span>Diagnostik</span></button><button id="settings" hidden>⚙</button></header><main><aside hidden><div id="panelHead"><b id="panelTitle">Fordon</b><button id="expandPanel" aria-label="Ändra panelhöjd">↕</button><button id="closePanel" aria-label="Stäng panel">✕</button></div><small>SVERIGES KOLLEKTIVTRAFIK · 5.7.1</small><div id="filters"></div><div id="info">Välj ett fordon på kartan.</div><button id="favToggle" hidden>☆ Spara favorit</button><label><input id="follow" type="checkbox"> Följ valt fordon</label><h2 id="count"></h2><small id="quota"></small><small id="updated"></small><button id="diagSide" style="width:100%;margin:8px 0">▥ Fordonsdiagnostik</button><details><summary>Regionstatus (21 län + Flixbus)</summary><div id="regionStatus"></div></details><button id="now">Uppdatera nu</button> <button id="pause">Pausa live</button><div id="list"></div><div id="stopsPanel" style="display:none"></div></aside><div id="map"><p id="boot" style="padding:20px">Laddar kartbibliotek… Om inget händer, öppna filen i en riktig webbläsare med internet.</p></div><div id="searchbar"><input id="search" type="search" placeholder="Sök linje eller tåg" aria-label="Sök fordon"><button id="areaOpen" aria-label="Välj trafikområde">Område</button><button id="filterOpen">Filter</button></div><div id="radarCounts" aria-label="Visade fordon"><span class="rcTrain" role="button" tabindex="0" data-count="train">Tåg <b id="rcTrain">0</b></span><span class="rcBus" role="button" tabindex="0" data-count="bus">Buss <b id="rcBus">0</b></span><span role="button" tabindex="0" data-count="all">Totalt <b id="rcTotal">0</b></span><span role="button" tabindex="0" data-count="late" style="color:#ff9e48" title="Känd försening minst 3 min">Försenade <b id="rcLate">0</b></span></div><div id="liveAge" role="status">Väntar på trafik</div><div id="notice" role="status"></div><div id="mapTools"><button id="locate" aria-label="Min position">◎</button><button id="rail" aria-label="Järnvägslager">⇄</button></div></main><nav id="nav"><button data-tab="map" class="active"><span>⌖</span>Karta</button><button data-tab="stops"><span>⌕</span>Hållplatser</button><button data-tab="list"><span>☷</span>Fordon</button><button data-tab="favorites"><span>☆</span>Favoriter</button><button data-tab="settings"><span>⚙</span>Inställningar</button></nav><dialog id="diagDlg"><div class="diagHead"><h2>Fordonsdiagnostik</h2><button id="diagClose" aria-label="Stäng">✕</button></div><p class="diagNote">Mottagna GPS-positioner, oberoende av kartans filter.</p><div id="diagnostics"></div><button id="copyDiag">Kopiera diagnostik</button></dialog><dialog id="areaDlg"><div class="areaHead"><h2>Trafikområde</h2><button id="areaClose" aria-label="Stäng">✕</button></div><p>Välj ett eller flera tillgängliga GPS-områden.</p><input id="areaSearch" type="search" placeholder="Sök län eller operatör" aria-label="Sök län"><div class="areaActions"><button id="allRegions">Hela Sverige</button><button id="onlyXt">Gävleborg</button><button id="areaClear">Rensa</button></div><div id="regions"></div><small id="countyStatus">Laddar geografiska länsgränser…</small><p id="areaCount" role="status"></p><button id="areaApply">Visa trafik</button></dialog><dialog id="dlg"><div class="areaHead"><h2>Inställningar</h2><button id="close" aria-label="Stäng">✕</button></div>
+
+/* 5.7.2 – kartlager */
+#layerMenu{position:absolute;right:68px;bottom:24px;z-index:600;width:min(280px,calc(100vw - 92px));background:#15232c;color:#fff;border:1px solid #2c3f4c;border-radius:12px;padding:8px;box-shadow:0 8px 28px rgba(0,0,0,.45);display:grid;gap:4px}
+#layerMenu[hidden]{display:none}
+#layerMenu h3{margin:2px 6px 4px;font-size:13px;font-weight:700;opacity:.8}
+#layerMenu .lmOpt{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;text-align:left;background:transparent;border:1px solid transparent;border-radius:9px;padding:6px 10px;color:inherit}
+#layerMenu .lmOpt[aria-checked="true"]{border-color:#62f5b0;background:rgba(98,245,176,.1)}
+#layerMenu .lmOpt .lmDot{width:16px;height:16px;border-radius:50%;border:2px solid #8aa0ad;flex:none}
+#layerMenu .lmOpt[aria-checked="true"] .lmDot{border-color:#62f5b0;background:radial-gradient(#62f5b0 45%,transparent 50%)}
+#layerMenu .lmOpt span{display:grid;gap:1px}
+#layerMenu .lmOpt small{opacity:.7;font-size:11px}
+#layerMenu .lmOpt.locked{opacity:.75}
+#layerMenu .lmKey{font-size:12px;min-height:36px;margin:2px 6px 4px}
+body.light #layerMenu{background:#fff;color:#17232c;border-color:#d5dee5;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+body.light #layerMenu .lmOpt[aria-checked="true"]{border-color:#1e8a5c;background:rgba(30,138,92,.08)}
+body.light #layerMenu .lmOpt[aria-checked="true"] .lmDot{border-color:#1e8a5c;background:radial-gradient(#1e8a5c 45%,transparent 50%)}
+body:has(#demoHint:not([hidden])) #layerMenu{bottom:120px}
+@media(max-width:650px){#layerMenu{bottom:38px}}
+</style></head><body><header><strong>◉ TransitRadar</strong><span id="status">DEMO</span><span style="flex:1"></span><button id="home" hidden aria-label="Zooma till valt område">Sverige</button><button id="diagOpen" hidden aria-label="Diagnostik">▥ <span>Diagnostik</span></button><button id="settings" hidden>⚙</button></header><main><aside hidden><div id="panelHead"><b id="panelTitle">Fordon</b><button id="expandPanel" aria-label="Ändra panelhöjd">↕</button><button id="closePanel" aria-label="Stäng panel">✕</button></div><small>SVERIGES KOLLEKTIVTRAFIK · 5.7.2</small><div id="filters"></div><div id="info">Välj ett fordon på kartan.</div><button id="favToggle" hidden>☆ Spara favorit</button><label><input id="follow" type="checkbox"> Följ valt fordon</label><h2 id="count"></h2><small id="quota"></small><small id="updated"></small><button id="diagSide" style="width:100%;margin:8px 0">▥ Fordonsdiagnostik</button><details><summary>Regionstatus (21 län + Flixbus)</summary><div id="regionStatus"></div></details><button id="now">Uppdatera nu</button> <button id="pause">Pausa live</button><div id="list"></div><div id="stopsPanel" style="display:none"></div></aside><div id="map"><p id="boot" style="padding:20px">Laddar kartbibliotek… Om inget händer, öppna filen i en riktig webbläsare med internet.</p></div><div id="searchbar"><input id="search" type="search" placeholder="Sök linje eller tåg" aria-label="Sök fordon"><button id="areaOpen" aria-label="Välj trafikområde">Område</button><button id="filterOpen">Filter</button></div><div id="radarCounts" aria-label="Visade fordon"><span class="rcTrain" role="button" tabindex="0" data-count="train">Tåg <b id="rcTrain">0</b></span><span class="rcBus" role="button" tabindex="0" data-count="bus">Buss <b id="rcBus">0</b></span><span role="button" tabindex="0" data-count="all">Totalt <b id="rcTotal">0</b></span><span role="button" tabindex="0" data-count="late" style="color:#ff9e48" title="Känd försening minst 3 min">Försenade <b id="rcLate">0</b></span></div><div id="liveAge" role="status">Väntar på trafik</div><div id="notice" role="status"></div><div id="mapTools"><button id="locate" aria-label="Min position">◎</button><button id="layers" aria-label="Kartlager" aria-haspopup="true" aria-expanded="false">▤</button><button id="rail" aria-label="Järnvägslager">⇄</button></div><div id="layerMenu" hidden role="group" aria-label="Välj kartlager"></div></main><nav id="nav"><button data-tab="map" class="active"><span>⌖</span>Karta</button><button data-tab="stops"><span>⌕</span>Hållplatser</button><button data-tab="list"><span>☷</span>Fordon</button><button data-tab="favorites"><span>☆</span>Favoriter</button><button data-tab="settings"><span>⚙</span>Inställningar</button></nav><dialog id="diagDlg"><div class="diagHead"><h2>Fordonsdiagnostik</h2><button id="diagClose" aria-label="Stäng">✕</button></div><p class="diagNote">Mottagna GPS-positioner, oberoende av kartans filter.</p><div id="diagnostics"></div><button id="copyDiag">Kopiera diagnostik</button></dialog><dialog id="areaDlg"><div class="areaHead"><h2>Trafikområde</h2><button id="areaClose" aria-label="Stäng">✕</button></div><p>Välj ett eller flera tillgängliga GPS-områden.</p><input id="areaSearch" type="search" placeholder="Sök län eller operatör" aria-label="Sök län"><div class="areaActions"><button id="allRegions">Hela Sverige</button><button id="onlyXt">Gävleborg</button><button id="areaClear">Rensa</button></div><div id="regions"></div><small id="countyStatus">Laddar geografiska länsgränser…</small><p id="areaCount" role="status"></p><button id="areaApply">Visa trafik</button></dialog><dialog id="dlg"><div class="areaHead"><h2>Inställningar</h2><button id="close" aria-label="Stäng">✕</button></div>
 <details class="settingsGroup" id="setupGroup"><summary>Anslut riktig trafik</summary>
 <p class="setupIntro">Nycklarna är gratis. För tåg räcker steg 1. För bussar och lokaltrafik behövs steg 2.</p>
 <div class="setupStep"><b>1. Tåg i hela Sverige</b><small>Skapa ett gratis konto på <a href="https://data.trafikverket.se/" target="_blank" rel="noopener">Trafikverkets öppna data</a> och kopiera din API-nyckel hit.</small><input id="trainKey" type="password" autocomplete="off" placeholder="Trafikverket-nyckel" aria-label="Trafikverket-nyckel"><div class="keyRow"><button id="testTrain" type="button">Testa nyckel</button><span id="test_train" class="keyResult" role="status"></span></div></div>
@@ -1582,6 +1591,7 @@ body.light .followAlt{color:#0a7a4a}
 <details class="settingsGroup"><summary>Avancerat</summary>
 <label class="check"><input id="smart" type="checkbox"> Hämta bara län nära kartområdet (sparar anrop)</label>
 <label class="check"><input id="showTech" type="checkbox"> Visa tekniska detaljer i fordonskortet</label>
+<div class="setupStep" id="tfStep"><b>Transportkarta <span class="opt">valfritt</span></b><small>Skapa ett gratis hobbykonto på thunderforest.com och klistra in din API-nyckel här. Då kan du välja Transportkarta under Kartlager.</small><input id="tfKey" type="password" autocomplete="off" placeholder="Thunderforest API-nyckel" aria-label="Thunderforest API-nyckel"></div>
 <p><button id="diagSettings">Fordonsdiagnostik</button> <button id="forget">Radera sparade nycklar</button></p>
 <small id="storageStatus" role="status"></small>
 <div id="settingsRegionStatus"></div><small id="settingsQuota"></small>
@@ -1631,14 +1641,7 @@ const map = L.map('map', {
     zoomAnimation: false,
     markerZoomAnimation: false
 }).setView([62.1, 16.3], 5);
-const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    maxZoom: 19,
-    updateWhenIdle: true,
-    keepBuffer: 1,
-    className: 'dark-map',
-    referrerPolicy: 'strict-origin-when-cross-origin'
-});
+// 5.7.2 – OSM:s egna kartlager, utan färgfilter
 const mapNotice = L.control({
     position: 'topright'
 });
@@ -1648,14 +1651,89 @@ mapNotice.onAdd = () => {
     return el
 };
 mapNotice.addTo(map);
-tiles.on('tileerror', () => {
-    mapNotice.getContainer().textContent = 'Kartbild kunde inte laddas. Kontrollera internet.';
-    mapNotice.getContainer().hidden = false
-});
-tiles.on('tileload', () => {
-    mapNotice.getContainer().hidden = true
-});
-tiles.addTo(map);
+const OSM_ATTR = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const BASE_LAYERS = {
+    standard: {
+        name: 'Standard',
+        desc: 'OpenStreetMaps vanliga karta',
+        url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        opt: { attribution: OSM_ATTR, maxZoom: 19 }
+    },
+    hot: {
+        name: 'Humanitarian',
+        desc: 'Tydliga vägar och byggnader',
+        url: 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',
+        opt: { subdomains: 'abc', attribution: OSM_ATTR + ' · HOT · OSM France', maxZoom: 19 }
+    },
+    transport: {
+        name: 'Transportkarta',
+        desc: 'Linjer, spår och hållplatser framhävda',
+        needsKey: true,
+        url: 'https://tile.thunderforest.com/transport/{z}/{x}/{y}{r}.png?apikey={apikey}',
+        opt: { attribution: 'Kartor © <a href="https://www.thunderforest.com/">Thunderforest</a> · ' + OSM_ATTR, maxZoom: 19 }
+    }
+};
+const BASE_KEY = 'transitradar.baselayer.v1',
+    TF_KEY = 'transitradar.tfkey.v1';
+function tfKey() {
+    try {
+        const v = JSON.parse(localStorage.getItem(TF_KEY) || 'null');
+        return typeof v === 'string' ? v.trim() : ''
+    } catch {
+        return ''
+    }
+}
+let tiles = null,
+    baseId = 'standard';
+function setBaseLayer(id, quiet) {
+    let def = BASE_LAYERS[id];
+    if (!def) id = 'standard', def = BASE_LAYERS.standard;
+    const key = tfKey();
+    if (def.needsKey && !key) {
+        if (!quiet) notify('Transportkartan kräver en Thunderforest-nyckel. Lägg in den under Inställningar → Avancerat.');
+        id = 'standard';
+        def = BASE_LAYERS.standard
+    }
+    const next = L.tileLayer(def.url, Object.assign({
+        updateWhenIdle: true,
+        keepBuffer: 1,
+        referrerPolicy: 'strict-origin-when-cross-origin',
+        apikey: key
+    }, def.opt));
+    let loaded = 0,
+        errors = 0;
+    next.on('tileload', () => {
+        loaded++;
+        mapNotice.getContainer().hidden = true
+    });
+    next.on('tileerror', () => {
+        errors++;
+        if (id !== 'standard' && loaded === 0 && errors >= 6 && tiles === next) {
+            notify(def.name + ' kunde inte laddas' + (def.needsKey ? ' (kontrollera nyckeln)' : '') + '. Bytte till Standard.');
+            setBaseLayer('standard', true);
+            return
+        }
+        mapNotice.getContainer().textContent = 'Kartbild kunde inte laddas. Kontrollera internet.';
+        mapNotice.getContainer().hidden = false
+    });
+    const old = tiles;
+    tiles = next;
+    baseId = id;
+    next.addTo(map);
+    next.bringToBack();
+    if (old) map.removeLayer(old);
+    try {
+        localStorage.setItem(BASE_KEY, JSON.stringify(id))
+    } catch {}
+    window.renderLayerMenu?.()
+}
+setBaseLayer((() => {
+    try {
+        return JSON.parse(localStorage.getItem(BASE_KEY) || 'null') || 'standard'
+    } catch {
+        return 'standard'
+    }
+})(), true);
 const iphone = /iPhone|iPod|iPad/.test(navigator.userAgent);
 if (iphone) document.body.classList.add("iosSafe");
 const layer = L.layerGroup().addTo(map),
@@ -4862,6 +4940,7 @@ homeTool.onclick = focusRegion;
 for (const [id, icon, label] of [
         ['homeTool', '⌂', 'Hela området'],
         ['locate', '◎', 'Min plats'],
+        ['layers', '▤', 'Kartlager'],
         ['rail', '⇄', 'Järnvägskarta']
     ]) {
     const b = $(id);
@@ -4929,4 +5008,95 @@ $('showTech').onchange = () => {
         localStorage.setItem('transitradar.tech.v1', JSON.stringify($('showTech').checked))
     } catch {}
 };
+
+// ---- 5.7.2 Kartlager ----
+(() => {
+    const menu = $('layerMenu'),
+        btn = $('layers');
+    function close() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false')
+    }
+    function openKeySettings() {
+        close();
+        $('settings').click();
+        const adv = $('tfKey').closest('details');
+        if (adv) adv.open = true;
+        setTimeout(() => {
+            $('tfKey').scrollIntoView({ block: 'center' });
+            $('tfKey').focus()
+        }, 80)
+    }
+    window.renderLayerMenu = () => {
+        const hasKey = !!tfKey();
+        menu.replaceChildren();
+        const h = document.createElement('h3');
+        h.textContent = 'Kartlager';
+        menu.append(h);
+        for (const [id, def] of Object.entries(BASE_LAYERS)) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'lmOpt' + (def.needsKey && !hasKey ? ' locked' : '');
+            b.setAttribute('role', 'radio');
+            b.setAttribute('aria-checked', String(id === baseId));
+            const dot = document.createElement('i');
+            dot.className = 'lmDot';
+            const t = document.createElement('span');
+            const n = document.createElement('b');
+            n.textContent = def.name;
+            const d = document.createElement('small');
+            d.textContent = def.needsKey && !hasKey ? 'Kräver gratis nyckel från Thunderforest' : def.desc;
+            t.append(n, d);
+            b.append(dot, t);
+            b.onclick = () => {
+                if (def.needsKey && !hasKey) return openKeySettings();
+                setBaseLayer(id);
+                notify('Karta: ' + def.name);
+                close()
+            };
+            menu.append(b)
+        }
+        if (!hasKey) {
+            const k = document.createElement('button');
+            k.type = 'button';
+            k.className = 'lmKey';
+            k.textContent = 'Lägg in Thunderforest-nyckel';
+            k.onclick = openKeySettings;
+            menu.append(k)
+        }
+    };
+    btn.onclick = e => {
+        e.stopPropagation();
+        if (!menu.hidden) return close();
+        renderLayerMenu();
+        menu.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+        menu.querySelector('[aria-checked="true"]')?.focus()
+    };
+    menu.addEventListener('click', e => e.stopPropagation());
+    document.addEventListener('click', () => { if (!menu.hidden) close() });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus() } });
+    map.on('movestart', () => { if (!menu.hidden) close() });
+    const inp = $('tfKey');
+    inp.value = tfKey();
+    inp.onchange = () => {
+        const v = inp.value.trim();
+        try {
+            if (v) localStorage.setItem(TF_KEY, JSON.stringify(v));
+            else localStorage.removeItem(TF_KEY)
+        } catch {}
+        if (v) notify('Thunderforest-nyckel sparad. Välj Transportkarta under Kartlager.');
+        if (baseId === 'transport' || (!v && baseId === 'transport')) setBaseLayer(v ? 'transport' : 'standard', true);
+        renderLayerMenu()
+    };
+    const prevForget = $('forget').onclick;
+    $('forget').onclick = e => {
+        prevForget?.call($('forget'), e);
+        try { localStorage.removeItem(TF_KEY) } catch {}
+        inp.value = '';
+        if (baseId === 'transport') setBaseLayer('standard', true);
+        renderLayerMenu()
+    };
+    renderLayerMenu()
+})();
 </script></body></html>
