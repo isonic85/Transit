@@ -1,4 +1,4 @@
-<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransitRadar 5.9.11</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransitRadar 5.9.12</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 * {
     box-sizing: border-box
 }
@@ -1972,8 +1972,11 @@ function preservePositions(previous, incoming) {
         return v;
     });
 }
+const gpsVisualState=new WeakMap();
 function updateGpsMarker(el,v) {
     const state=gpsState(v);
+    if(gpsVisualState.get(el)===state)return;
+    gpsVisualState.set(el,state);
     for(const k of ['fresh','aging','delayed','stale','unknown']) el.classList.toggle(k==='stale'?'stale':'gps-'+k,state===k);
 }
 function track(v) {
@@ -3645,6 +3648,7 @@ function diagnostics() {
     add(monitor,'diagMeta','Räknar endast denna webbläsares HTTP-försök; SSE-meddelanden separat. '+(apiStorageOK?'':'Lagring otillgänglig.'));
     add(monitor,'diagMeta',liveAge());
     add(monitor,'diagMeta','Kartbearbetning: senaste '+perfRenderMs.toFixed(1)+' ms · max '+perfRenderMax.toFixed(1)+' ms · '+perfRenderCount+' körningar');
+    add(monitor,'diagMeta','GPS-klocka · timerfördröjning: senaste '+Math.round(clockLag)+' ms · max '+Math.round(clockLagMax)+' ms · '+clockSamples+' mätningar i förgrunden');
     const frameAvg=perfFrames.length?perfFrames.reduce((a,b)=>a+b,0)/perfFrames.length:0;
     add(monitor,'diagMeta','Animationsbildrutor: '+(frameAvg?(1000/frameAvg).toFixed(0)+' FPS (senaste aktiva animation)':'—'));
     const demo = mode === 'demo';
@@ -4241,10 +4245,21 @@ function liveAge() {
     if(v){const a=samples.get(id)||[],p=a.at(-2),q=a.at(-1);lines.push('Fordon · '+ageText(v)+' · intervall '+(p&&q?((q.t-p.t)/1000).toFixed(1)+' s':'—')+(m?' · avvikelse '+Math.round(m.getLatLng().distanceTo(L.latLng(v.lat,v.lon)))+' m':''));}
     return lines.join(' · ')||'Väntar på trafik';
 }
+// Lightweight independent GPS clock; measure foreground timer lateness.
+let clockLast=performance.now(), clockLag=0, clockLagMax=0, clockSamples=0;
+function gpsClockTick(){
+    const now=performance.now();
+    if(document.hidden){clockLast=now;return;}
+    clockLag=Math.max(0,now-clockLast-250);clockLast=now;
+    clockLagMax=Math.max(clockLagMax,clockLag);clockSamples++;
+    updateTrackingClock();
+}
+setInterval(gpsClockTick,250);
+document.addEventListener('visibilitychange',()=>{clockLast=performance.now();if(!document.hidden)updateTrackingClock();});
 setInterval(()=>{if(!document.hidden){
     ensureVehicleIndex();const by=vehicleIndex;
     for(const [id,m] of markers){const v=by.get(id),el=m.getElement();if(v&&el)updateGpsMarker(el,v);}
-    for(const el of document.querySelectorAll('[data-gps-age]')){const v=by.get(el.dataset.gpsAge);if(v)el.textContent=(mode==='demo'?'Demo · ':'◉ ')+ageText(v);}
+    for(const el of document.querySelectorAll('[data-gps-age]')){const v=by.get(el.dataset.gpsAge);if(v){const text=(mode==='demo'?'Demo · ':'◉ ')+ageText(v);if(el.textContent!==text)el.textContent=text;}}
 }}, 1000);
 const recentKey = 'transitradar.recentAreas.v1';
 let recentAreas = readLocal(recentKey) || [];
@@ -5502,6 +5517,12 @@ function toggleTracking(v){
     endTracking(false); followedId=v.id; followLast=v; $('follow').checked=true;
     liveSel.id=null; liveSel.stopped=false; render();
 }
+function updateTrackingClock(){
+    if(!followedId)return;
+    const v=vehicleById(followedId), valid=v&&!isGhost(v);
+    const text=!valid?'Senaste kända position – väntar på GPS':paused?'Live pausad':typeof liveSel!=='undefined'&&liveSel.stopped?'Live pausad – API-gräns':typeof liveSel!=='undefined'&&liveSel.fails>0?'GPS/API – försöker igen':followPaused?'Kartföljning pausad':'● Följer fordon · '+ageText(v);
+    const el=$('trackingStatus');if(el.textContent!==text)el.textContent=text;
+}
 function updateTracking(){
     const bar=$('trackingBar'); if(!followedId){bar.hidden=true;return}
     bar.hidden=false;
@@ -5512,7 +5533,7 @@ function updateTracking(){
     const dest=x.id.startsWith('tv:')?stationName(announcementCache.get(x.id)?.dest):regionalDestination(x);
     $('trackingDest').textContent=dest?'Mot '+dest:x.name;
     $('trackingResume').hidden=!followPaused;
-    $('trackingStatus').textContent=!v?'Senaste kända position – väntar på GPS':paused?'Live pausad':typeof liveSel!=='undefined'&&liveSel.stopped?'Live pausad – API-gräns':typeof liveSel!=='undefined'&&liveSel.fails>0?'GPS/API – försöker igen':followPaused?'Kartföljning pausad':'● Följer fordon · '+ageText(x);
+    updateTrackingClock();
     $('trackingResume').textContent=followPaused?'Återgå':'◎';
     if(followPaused)return;
     const mr=map.getContainer().getBoundingClientRect(), pr=panel.getBoundingClientRect(), br=bar.getBoundingClientRect();
