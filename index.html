@@ -1,4 +1,4 @@
-<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransitRadar 5.9.12</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransitRadar 5.9.13</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 * {
     box-sizing: border-box
 }
@@ -1943,6 +1943,20 @@ function ensureStations(key) {
 }
 const samples = new Map();
 const gpsReceived = new Map();
+const trainQuality = new Map();
+let trainSuspectCount=0, trainBadTimeCount=0;
+function recordTrainQuality(v,p){
+    const t=timeMs(v.time), now=Date.now();
+    if(!Number.isFinite(t)||t<=0||t>now+5000){trainBadTimeCount++;return;}
+    const prev=trainQuality.get(v.id);
+    if(prev&&t<=prev.t)return;
+    const dt=p?t-timeMs(p.time):0;
+    const distance=dt>0?map.distance([p.lat,p.lon],[v.lat,v.lon]):0;
+    const suspect=dt>0&&dt<=300000&&distance>100+dt/1000*125;
+    if(suspect)trainSuspectCount++;
+    trainQuality.set(v.id,{t,received:now,suspect,distance,dt});
+    if(trainQuality.size>12000)trainQuality.delete(trainQuality.keys().next().value);
+}
 let trainHttpAt=0, trainSseAt=0;
 let quickCount = null, quickPrevious = null;
 let lateOnly = false,
@@ -1954,7 +1968,7 @@ function timeMs(t) {
 
 function gpsAge(v, now = Date.now()) {
     const t = timeMs(v.time);
-    return Number.isFinite(t) && t > 0 && t <= now + 30000 ? Math.max(0, now-t) : Infinity;
+    return Number.isFinite(t) && t > 0 && t <= now + (v.id.startsWith("tv:")?5000:30000) ? Math.max(0, now-t) : Infinity;
 }
 function gpsState(v) {
     const a = gpsAge(v);
@@ -1964,6 +1978,10 @@ function preservePositions(previous, incoming) {
     const old = new Map(previous.map(v => [v.id,v]));
     return incoming.map(v => {
         const p = old.get(v.id);
+        if(v.id.startsWith('tv:')){
+            recordTrainQuality(v,p);
+            if(p&&Number.isFinite(gpsAge(p))&&timeMs(v.time)>Date.now()+5000)return {...v,lat:p.lat,lon:p.lon,time:p.time,speed:p.speed,bearing:p.bearing};
+        }
         if (!p) return v;
         const a = timeMs(p.time), b = timeMs(v.time);
         if (Number.isFinite(gpsAge(p)) && (!Number.isFinite(gpsAge(v)) || b <= a)) {
@@ -2240,9 +2258,9 @@ function startTrainStream(raw,e){
             for(const v of preservePositions(vehicles,fresh)){by.set(v.id,v);track(v);}
             for(const p of rows){if(p.Deleted!==true&&p.Status?.Active!==false)continue;const id=p.Train?.OperationalTrainNumber||p.Train?.AdvertisedTrainNumber;const date=p.Train?.OperationalTrainDepartureDate;if(!id||!date)continue;const uid='tv:'+id+':'+date;const old=by.get(uid);if(old&&Number.isFinite(timeMs(p.TimeStamp))&&timeMs(p.TimeStamp)>=timeMs(old.time))by.delete(uid);}
             vehicles=vehicles.filter(v=>!v.id.startsWith('tv:')).concat([...by.values()]);trainStreamLast=Date.now();if(fresh.length)trainSseAt=trainStreamLast;lastSuccess=trainStreamLast;regionReport.set('tv','SSE · '+by.size+' tåg');queueSseRender();
-        }catch{closeTrainStream();trainStreamRetry=Date.now()+900000;}
+        }catch{closeTrainStream();trainStreamRetry=Date.now()+120000;}
     };
-    es.onerror=()=>{if(trainStream===es){closeTrainStream();trainStreamRetry=Date.now()+900000;}};
+    es.onerror=()=>{if(trainStream===es){closeTrainStream();trainStreamRetry=Date.now()+120000;}};
 }
 async function fastTrains() {
     if (document.hidden || navigator.onLine===false || mode !== 'live' || paused || fastBusy || !trainDue() || !config.train) return;
@@ -3655,6 +3673,8 @@ function diagnostics() {
     if (demo) add(root, 'diagWarning', 'DEMO – endast simulerade fordon, inga verkliga GPS-data.');
     const syncId=followedId||selected, sv=vehicles.find(v=>v.id===syncId), sm=markers.get(syncId);
     if(sv){add(root,'diagMeta','GPS: '+ageText(sv));const a=samples.get(sv.id)||[],p=a.at(-2),q=a.at(-1);if(p&&q)add(root,'diagMeta','Senaste GPS-intervall för fordonet: '+((q.t-p.t)/1000).toFixed(1)+' sek');if(sm){add(root,'diagMeta','Avstånd markör till mottagen GPS: '+Math.round(sm.getLatLng().distanceTo(L.latLng(sv.lat,sv.lon)))+' m');const g=glides.get(sm);add(root,'diagMeta','Återstående animation: '+(g?Math.max(0,Math.ceil(g.t0+g.dur-performance.now())):0)+' ms');}}
+    add(root,'diagMeta','Tåg-GPS · misstänkta hopp: '+trainSuspectCount+' · ogiltiga/framtida tidsstämplar: '+trainBadTimeCount+' (mottagna poster)');
+    if(sv&&sv.id.startsWith('tv:')){const quality=trainQuality.get(sv.id);if(quality&&quality.t===timeMs(sv.time)){add(root,'diagMeta','GPS-mätning till mottagen/bearbetad position: '+Math.round(quality.received-quality.t)+' ms');if(quality.suspect)add(root,'diagWarning','Misstänkt GPS-hopp: '+Math.round(quality.distance)+' m på '+(quality.dt/1000).toFixed(1)+' s. Råposition visas.');}}
     add(root,'diagMeta','Kartinitialisering: '+(mapReady?'Klar':'Pågår'));
     add(root,'diagMeta','Lokalt API-skydd: '+quota('rt')+'/30000 realtidsanrop per 30 dagar.');
     {
@@ -4490,7 +4510,7 @@ function glideTo(m, from, to, v) {
     if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches || dist>3000 || dist<2 || !Number.isFinite(gpsAge(v))&&mode!=='demo') {
         glides.delete(m); m.setLatLng(to); return;
     }
-    glides.set(m,{from,to,t0:now,dur:Math.max(120,Math.min(priority?2200:1800,cadence*.65)),priority});
+    glides.set(m,{from,to,t0:now,dur:Math.max(120,Math.min(v.id.startsWith("tv:")?(priority?900:1200):(priority?2200:1800),cadence*.65)),priority});
     if(!glideRaf)glideRaf=requestAnimationFrame(glideStep);
 }
 let perfLastFrame=0;
@@ -4719,7 +4739,7 @@ async function regionalTick(){
     regionalAt.set(op,now);regionalBusy=true;
     try{await liveBus(op,epoch,regionalSession);}finally{regionalBusy=false;}
 }
-setInterval(()=>{if(trainStream&&(document.hidden||paused||mode!=='live'||navigator.onLine===false||trainStreamEpoch!==epoch||Date.now()-trainStreamLast>90000)){closeTrainStream();trainStreamRetry=Date.now()+900000;}liveTick();regionalTick();},1000);
+setInterval(()=>{if(trainStream&&(document.hidden||paused||mode!=='live'||navigator.onLine===false||trainStreamEpoch!==epoch||Date.now()-trainStreamLast>90000)){closeTrainStream();trainStreamRetry=Date.now()+120000;}liveTick();regionalTick();},1000);
 
 async function liveBus(op, e, session) {
     try {
