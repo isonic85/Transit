@@ -1,4 +1,4 @@
-<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransitRadar 5.9.13</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10171e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransitRadar 5.9.14</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 * {
     box-sizing: border-box
 }
@@ -1945,9 +1945,11 @@ const samples = new Map();
 const gpsReceived = new Map();
 const trainQuality = new Map();
 let trainSuspectCount=0, trainBadTimeCount=0;
+const trainBadTimeSeen=new Map();
+let trainResponseTiming=null, sseCloseReason='—';
 function recordTrainQuality(v,p){
     const t=timeMs(v.time), now=Date.now();
-    if(!Number.isFinite(t)||t<=0||t>now+5000){trainBadTimeCount++;return;}
+    if(!Number.isFinite(t)||t<=0||t>now+5000){const signature=String(v.time);if(trainBadTimeSeen.get(v.id)!==signature){trainBadTimeCount++;trainBadTimeSeen.set(v.id,signature);if(trainBadTimeSeen.size>12000)trainBadTimeSeen.delete(trainBadTimeSeen.keys().next().value);}return;}
     const prev=trainQuality.get(v.id);
     if(prev&&t<=prev.t)return;
     const dt=p?t-timeMs(p.time):0;
@@ -2132,7 +2134,7 @@ async function loadAnnouncement(v) {
     entry.pending = false;
     if (e === epoch) {
         const el = markers.get(id)?.getElement();
-        if (el) el.classList.toggle('trafficLate', delay);
+        if (el) el.classList.toggle('trafficLate', knownDelay(v) >= 3);
     }
     if (e === epoch && selected === id) {
         const current = vehicles.find(x => x.id === id);
@@ -2235,7 +2237,7 @@ function trainFacts(v) {
 }
 // Independent train position requests; no change to regional quota accounting.
 let trainPositionPending = null, trainPositionCalls = [], trainStream=null, trainStreamEpoch=-1, trainStreamLast=0, trainStreamRetry=0;
-function closeTrainStream(){if(trainStream){trainStream.close();sseState='Reservhämtning';}trainStream=null;trainStreamEpoch=-1;}
+function closeTrainStream(reason='Omstart eller inställningsändring'){if(trainStream){sseCloseReason=reason;trainStream.close();sseState='Reservhämtning';}trainStream=null;trainStreamEpoch=-1;}
 function trainInterval(){return (followedId||selected)?.startsWith('tv:')?30000:60000;}
 function trainDue(){return !trainPositionPending&&!trainStream&&Date.now()-(trainPositionCalls.at(-1)||0)>=trainInterval();}
 async function trainPositionRequest(fn) {
@@ -2251,16 +2253,16 @@ function startTrainStream(raw,e){
     let es;sseState='Ansluter';try{es=new EventSource(url.href);}catch{sseState='Anslutningsfel';return;}trainStream=es;sseOpened=0;sseLastData=0;
     es.onopen=()=>{if(trainStream===es){sseOpened=Date.now();sseState='Ansluten – väntar på positioner';}};
     es.onmessage=event=>{if(trainStream!==es||e!==epoch)return;
-        sseMessages++;try{const results=JSON.parse(event.data).RESPONSE?.RESULT;if(!Array.isArray(results)||results.some(r=>r.ERROR))throw Error('SSE-format');
+        sseMessages++;trainStreamLast=Date.now();try{const results=JSON.parse(event.data).RESPONSE?.RESULT;if(!Array.isArray(results)||results.some(r=>r.ERROR))throw Error('SSE-format');
             const arrays=results.filter(r=>Array.isArray(r.TrainPosition));if(!arrays.length)return;
             const rows=arrays.flatMap(r=>r.TrainPosition);const fresh=parseTrains(rows).data;if(fresh.length){ssePositionMessages++;sseLastData=Date.now();sseState='Tar emot positionsposter';}
             const by=new Map(vehicles.filter(v=>v.id.startsWith('tv:')).map(v=>[v.id,v]));
             for(const v of preservePositions(vehicles,fresh)){by.set(v.id,v);track(v);}
             for(const p of rows){if(p.Deleted!==true&&p.Status?.Active!==false)continue;const id=p.Train?.OperationalTrainNumber||p.Train?.AdvertisedTrainNumber;const date=p.Train?.OperationalTrainDepartureDate;if(!id||!date)continue;const uid='tv:'+id+':'+date;const old=by.get(uid);if(old&&Number.isFinite(timeMs(p.TimeStamp))&&timeMs(p.TimeStamp)>=timeMs(old.time))by.delete(uid);}
             vehicles=vehicles.filter(v=>!v.id.startsWith('tv:')).concat([...by.values()]);trainStreamLast=Date.now();if(fresh.length)trainSseAt=trainStreamLast;lastSuccess=trainStreamLast;regionReport.set('tv','SSE · '+by.size+' tåg');queueSseRender();
-        }catch{closeTrainStream();trainStreamRetry=Date.now()+120000;}
+        }catch{closeTrainStream('Fel vid tolkning eller bearbetning av SSE');trainStreamRetry=Date.now()+120000;}
     };
-    es.onerror=()=>{if(trainStream===es){closeTrainStream();trainStreamRetry=Date.now()+120000;}};
+    es.onerror=()=>{if(trainStream===es){closeTrainStream('EventSource rapporterade anslutningsfel');trainStreamRetry=Date.now()+120000;}};
 }
 async function fastTrains() {
     if (document.hidden || navigator.onLine===false || mode !== 'live' || paused || fastBusy || !trainDue() || !config.train) return;
@@ -3413,6 +3415,7 @@ async function trainDataCore(key) {
         "'": '&apos;'
     } [c]));
     try {
+        const started=performance.now();
         let r = await request('https://api.trafikinfo.trafikverket.se/v2/data.json', {
             method: 'POST',
             headers: {
@@ -3427,7 +3430,9 @@ async function trainDataCore(key) {
         if (errors.length) throw Error('API: ' + JSON.stringify(errors).split(key).join('[dold nyckel]').slice(0, 600));
         let arrays = results.filter(x => Array.isArray(x.TrainPosition));
         if (!arrays.length) throw Error('TrainPosition saknas; svarsfält: ' + results.map(x => Object.keys(x).join(', ')).join('; '));
+        const bodyReady=performance.now();
         let parsed = parseTrains(arrays.flatMap(x => x.TrainPosition));
+        if(e===epoch)trainResponseTiming={httpBody:bodyReady-started,parse:performance.now()-bodyReady};
         if (e === epoch) trainDiag = {
             state: 'HTTP ' + r.status,
             ...parsed.stats
@@ -3662,6 +3667,8 @@ function diagnostics() {
     const now=Date.now(), today=new Date();today.setHours(0,0,0,0);
     for(const prefix of ['TV','TL']){const a=apiLog.filter(x=>x[1].startsWith(prefix+' ')&&x[0]>now-2592000000);const n=ms=>a.filter(x=>x[0]>now-ms).length;add(monitor,'diagMeta',(prefix==='TV'?'Trafikverket':'Trafiklab')+': '+n(60000)+' / min · '+n(3600000)+' / tim · '+a.filter(x=>x[0]>=+today).length+' idag · '+a.length+' / 30 dagar');for(const kind of new Set(a.map(x=>x[1])))add(monitor,'diagMeta',kind+': '+a.filter(x=>x[1]===kind).length+' / 30 dagar');const last=a.filter(x=>/^HTTP 2/.test(x[2])).at(-1);add(monitor,'diagMeta','Senaste HTTP 2xx: '+(last?new Date(last[3]).toLocaleTimeString('sv-SE'):'—')+' · Fel: '+a.filter(x=>x[2]!=='väntar'&&!/^HTTP 2/.test(x[2])).length);}
     add(monitor,'diagMeta','SSE: '+sseState+' · meddelanden: '+sseMessages+' · med positionsposter: '+ssePositionMessages+' · senaste: '+(sseLastData?new Date(sseLastData).toLocaleTimeString('sv-SE'):'—'));
+    add(monitor,'diagMeta','Senaste SSE-avslut: '+sseCloseReason);
+    if(trainResponseTiming)add(monitor,'diagMeta','Tåg HTTP inkl. JSON: '+Math.round(trainResponseTiming.httpBody)+' ms · tolkning av tågposter: '+Math.round(trainResponseTiming.parse)+' ms');
     add(monitor,'diagMeta','Nästa tillåtna tåg-GPS: '+(trainStream?'SSE aktiv/ansluter':Math.max(0,Math.ceil((trainInterval()-now+(trainPositionCalls.at(-1)||0))/1000))+' sek (inte garanterad hämtning)'));
     add(monitor,'diagMeta','Räknar endast denna webbläsares HTTP-försök; SSE-meddelanden separat. '+(apiStorageOK?'':'Lagring otillgänglig.'));
     add(monitor,'diagMeta',liveAge());
@@ -3673,8 +3680,8 @@ function diagnostics() {
     if (demo) add(root, 'diagWarning', 'DEMO – endast simulerade fordon, inga verkliga GPS-data.');
     const syncId=followedId||selected, sv=vehicles.find(v=>v.id===syncId), sm=markers.get(syncId);
     if(sv){add(root,'diagMeta','GPS: '+ageText(sv));const a=samples.get(sv.id)||[],p=a.at(-2),q=a.at(-1);if(p&&q)add(root,'diagMeta','Senaste GPS-intervall för fordonet: '+((q.t-p.t)/1000).toFixed(1)+' sek');if(sm){add(root,'diagMeta','Avstånd markör till mottagen GPS: '+Math.round(sm.getLatLng().distanceTo(L.latLng(sv.lat,sv.lon)))+' m');const g=glides.get(sm);add(root,'diagMeta','Återstående animation: '+(g?Math.max(0,Math.ceil(g.t0+g.dur-performance.now())):0)+' ms');}}
-    add(root,'diagMeta','Tåg-GPS · misstänkta hopp: '+trainSuspectCount+' · ogiltiga/framtida tidsstämplar: '+trainBadTimeCount+' (mottagna poster)');
-    if(sv&&sv.id.startsWith('tv:')){const quality=trainQuality.get(sv.id);if(quality&&quality.t===timeMs(sv.time)){add(root,'diagMeta','GPS-mätning till mottagen/bearbetad position: '+Math.round(quality.received-quality.t)+' ms');if(quality.suspect)add(root,'diagWarning','Misstänkt GPS-hopp: '+Math.round(quality.distance)+' m på '+(quality.dt/1000).toFixed(1)+' s. Råposition visas.');}}
+    add(root,'diagMeta','Tåg-GPS · misstänkta hopp: '+trainSuspectCount+' · ogiltiga/framtida tidsstämplar: '+trainBadTimeCount+' (hopp: nya tidsstämplar; tidsfel: ändrade ogiltiga värden per fordon)');
+    if(sv&&sv.id.startsWith('tv:')){const quality=trainQuality.get(sv.id);if(quality&&quality.t===timeMs(sv.time)){add(root,'diagMeta','GPS-tidsstämpel till bearbetning (inkl. leverantör/nätverk): '+Math.round(quality.received-quality.t)+' ms');if(quality.suspect)add(root,'diagWarning','Misstänkt GPS-hopp: '+Math.round(quality.distance)+' m på '+(quality.dt/1000).toFixed(1)+' s. Råposition visas.');}}
     add(root,'diagMeta','Kartinitialisering: '+(mapReady?'Klar':'Pågår'));
     add(root,'diagMeta','Lokalt API-skydd: '+quota('rt')+'/30000 realtidsanrop per 30 dagar.');
     {
@@ -4739,7 +4746,7 @@ async function regionalTick(){
     regionalAt.set(op,now);regionalBusy=true;
     try{await liveBus(op,epoch,regionalSession);}finally{regionalBusy=false;}
 }
-setInterval(()=>{if(trainStream&&(document.hidden||paused||mode!=='live'||navigator.onLine===false||trainStreamEpoch!==epoch||Date.now()-trainStreamLast>90000)){closeTrainStream();trainStreamRetry=Date.now()+120000;}liveTick();regionalTick();},1000);
+setInterval(()=>{if(trainStream&&(document.hidden||paused||mode!=='live'||navigator.onLine===false||trainStreamEpoch!==epoch||Date.now()-trainStreamLast>90000)){closeTrainStream(document.hidden?'App i bakgrunden':paused?'Pausad':mode!=='live'?'Ej live-läge':navigator.onLine===false?'Offline':trainStreamEpoch!==epoch?'Region/inställning ändrad':'Inget SSE-meddelande på 90 sek');trainStreamRetry=Date.now()+120000;}liveTick();regionalTick();},1000);
 
 async function liveBus(op, e, session) {
     try {
