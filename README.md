@@ -1,5 +1,0 @@
-# TransitRadar 6 – ny implementation
-Publicera samtliga filer i samma katalog via GitHub Pages (Settings → Pages → Deploy from a branch). Öppna HTTPS-adressen. Appen startar i tydligt märkt demoläge. Ange egna nycklar i Inställningar och avmarkera Demo. Statisk GTFS-nyckel behövs för regional klassificering, linjer och hållplatser. Ingen egen server behövs. Leaflet, fflate och kartplattor hämtas externt. Nycklar lagras lokalt, inte i repot.
-
-## Status
-Ny kod för kartvy, regional GPS, tåg-GPS, GTFS-RT-prognoser, tidtabellsinläsning i worker, sökning, fordonsföljning, favoriter, områden, tema och PWA-skal. Syntaxkontroll och sex enkla datatester genomförda. Live-API och webbläsare inte verifierade. Inte full funktionsparitet: planerade avgångar utan realtidsprognos, nationell stationsavgångstavla, resplanering, SSE, beständig tidtabellscache, avancerad API-budget, automatisk regionprioritering och fullständig offlinekarta saknas. Ingen garanti för API-kvoter eller CORS. Använd få regioner tills kvoter kontrollerats. Publicera separat från originalet.
